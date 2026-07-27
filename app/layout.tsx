@@ -18,9 +18,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const host = requestHeaders.get("host") ?? "localhost:3000";
   const protocol = requestHeaders.get("x-forwarded-proto") ?? "https";
   const origin = `${protocol}://${host}`;
-  const title = "77sense | פתרונות בישום מקצועיים לעסקים";
+  const title = "77sense | מערכות בישום וקולקציית ריחות";
   const description =
-    "מערכות בישום יוקרתיות למשרדים, בניינים וחללים מסחריים, כולל התקנה, מילוי ותחזוקה חודשית בכל הארץ.";
+    "מערכות בישום יוקרתיות למשרדים, בניינים ובתים, עם חמש חתימות ריח ושירות חודשי מלא בכל הארץ.";
 
   return {
     title,
@@ -34,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: `${origin}/og.png`,
-          width: 1832,
+          width: 1704,
           height: 908,
           alt: "77sense — נכנסים. מרגישים. זוכרים.",
         },

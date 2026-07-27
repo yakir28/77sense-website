@@ -23,6 +23,39 @@ const steps = [
   ["שירות חודשי", "אנחנו מגיעים, ממלאים, מתחזקים ודואגים שהכול יעבוד."],
 ];
 
+const scents = [
+  {
+    code: "77/01",
+    hebrew: "בראשית",
+    english: "BERESHIT",
+    image: "/images/scents/bereshit.png",
+  },
+  {
+    code: "77/02",
+    hebrew: "כרמים",
+    english: "KERAMIM",
+    image: "/images/scents/keramim.png",
+  },
+  {
+    code: "77/03",
+    hebrew: "בלאק יסמין",
+    english: "BLACK JASMINE",
+    image: "/images/scents/black-jasmine.png",
+  },
+  {
+    code: "77/04",
+    hebrew: "רויאל ביץ׳",
+    english: "ROYAL BEACH",
+    image: "/images/scents/royal-beach.png",
+  },
+  {
+    code: "77/05",
+    hebrew: "אורבן פולס",
+    english: "URBAN PULSE",
+    image: "/images/scents/urban-pulse.png",
+  },
+];
+
 export default function Home() {
   return (
     <main>
@@ -33,8 +66,9 @@ export default function Home() {
         </a>
         <nav aria-label="ניווט ראשי">
           <a href="#service">השירות</a>
+          <a href="#product">המכשיר</a>
+          <a href="#scents">הריחות</a>
           <a href="#solutions">פתרונות</a>
-          <a href="#process">איך זה עובד</a>
         </nav>
         <a className="header-cta" href="#contact">
           לתיאום ייעוץ
@@ -90,14 +124,11 @@ export default function Home() {
 
       <section className="service" id="service">
         <div className="service-visual">
-          <div className="device">
-            <div className="device-mark">
-              <strong>77</strong>
-              <span>SENSE</span>
-            </div>
-            <div className="device-light" />
-          </div>
-          <span className="visual-caption">הדמיית מכשיר · תוחלף בצילום המוצר</span>
+          <img
+            src="/images/product/device-operating.png"
+            alt="מפיץ הריח 77sense בפעולה"
+          />
+          <span className="visual-caption">77sense · מערכת בישום מקצועית</span>
         </div>
         <div className="service-content">
           <p className="section-label">שירות מלא. אפס התעסקות.</p>
@@ -112,6 +143,37 @@ export default function Home() {
             <li><span>03</span> מילוי ותחזוקה חודשית</li>
             <li><span>04</span> שירות בפריסה ארצית</li>
           </ul>
+        </div>
+      </section>
+
+      <section className="product-gallery" id="product">
+        <div className="section-heading gallery-heading">
+          <div>
+            <p className="section-label">המערכת</p>
+            <h2>עיצוב נקי.<br />נוכחות שקטה.</h2>
+          </div>
+          <p>
+            מערכת בישום שמתחברת לחלל בלי להתחרות בו. גוף לבן מדויק,
+            פרטים שחורים ופיזור ניחוח שנשאר באוויר — לא בעין.
+          </p>
+        </div>
+        <div className="product-mosaic">
+          <figure className="product-shot product-shot-wide">
+            <img src="/images/product/black-studio.png" alt="מפיץ 77sense על רקע שחור" />
+            <figcaption><span>01</span> חתימת העיצוב של 77sense</figcaption>
+          </figure>
+          <figure className="product-shot product-shot-tall">
+            <img src="/images/product/white-architectural.png" alt="מפיץ 77sense בסטודיו לבן" />
+            <figcaption><span>02</span> לבן. שחור. מדויק.</figcaption>
+          </figure>
+          <figure className="product-shot">
+            <img src="/images/product/outlet-detail.png" alt="תקריב פיית הפיזור של 77sense" />
+            <figcaption><span>03</span> פיזור עדין ואחיד</figcaption>
+          </figure>
+          <figure className="product-shot">
+            <img src="/images/product/black-white-signature.png" alt="מפיץ 77sense בשפת שחור לבן" />
+            <figcaption><span>04</span> נוצר להשתלב בכל חלל</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -158,18 +220,43 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="scent-section">
-        <div className="scent-orbit" aria-hidden="true">
-          <span>77</span>
+      <section className="scent-collection" id="scents">
+        <div className="collection-hero">
+          <img
+            src="/images/scents/full-collection.png"
+            alt="קולקציית חמשת שמני הריח של 77sense"
+          />
+          <div className="collection-overlay">
+            <p className="section-label">THE 77 COLLECTION</p>
+            <h2>חמש חתימות ריח.<br />תחושה אחת מדויקת.</h2>
+            <p>
+              שמני ריח מקצועיים בבקבוקי 500 מ״ל, שנבחרו כדי להתאים
+              לחללים, זמנים ואופי שונים.
+            </p>
+          </div>
         </div>
-        <div className="scent-copy">
-          <p className="section-label">חתימת הריח שלכם</p>
-          <h2>לא בוחרים רק ריח.<br />בוחרים איך יזכרו אתכם.</h2>
-          <p>
-            קולקציית הניחוחות שלנו נבנתה עבור חללים שרוצים להרגיש אחרת:
-            נקיים, עמוקים, רעננים או חמימים. יחד נמצא את האופי המדויק לעסק.
-          </p>
-          <a href="#contact" className="text-link light">למציאת הניחוח שלכם ←</a>
+        <div className="scent-grid">
+          {scents.map((scent) => (
+            <article className="scent-card" key={scent.code}>
+              <div className="scent-image">
+                <img src={scent.image} alt={`שמן ריח ${scent.hebrew} של 77sense`} />
+              </div>
+              <div className="scent-meta">
+                <span>{scent.code}</span>
+                <div>
+                  <h3>{scent.hebrew}</h3>
+                  <p>{scent.english}</p>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="collection-cta">
+          <p>לא בטוחים איזה ריח מתאים לחלל שלכם?</p>
+          <a href="#contact" className="primary-button dark-button">
+            בואו נמצא את החתימה שלכם
+            <span aria-hidden="true">←</span>
+          </a>
         </div>
       </section>
 
