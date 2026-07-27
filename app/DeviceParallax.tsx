@@ -7,8 +7,22 @@ export default function DeviceParallax() {
 
   useEffect(() => {
     const stage = stageRef.current;
-    if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
+    if (!stage) return;
+
+    const revealObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          stage.classList.add("is-visible");
+          revealObserver.disconnect();
+        }
+      },
+      { threshold: 0.24 },
+    );
+    revealObserver.observe(stage);
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      stage.classList.add("is-visible");
+      return () => revealObserver.disconnect();
     }
 
     let animationFrame = 0;
@@ -21,12 +35,16 @@ export default function DeviceParallax() {
         ((viewportHeight + rect.height) / 2);
       const progress = Math.max(-1, Math.min(1, centerDistance));
 
-      stage.style.setProperty("--device-y", `${progress * -58}px`);
-      stage.style.setProperty("--device-tilt-x", `${progress * 3.2}deg`);
-      stage.style.setProperty("--device-tilt-y", `${progress * -1.4}deg`);
-      stage.style.setProperty("--halo-y", `${progress * 82}px`);
-      stage.style.setProperty("--orbit-y", `${progress * -37}px`);
-      stage.style.setProperty("--mark-y", `${progress * 115}px`);
+      stage.style.setProperty("--device-y", `${progress * -125}px`);
+      stage.style.setProperty("--device-tilt-x", `${progress * 6.5}deg`);
+      stage.style.setProperty("--device-tilt-y", `${progress * -3}deg`);
+      stage.style.setProperty("--halo-y", `${progress * 145}px`);
+      stage.style.setProperty("--orbit-y", `${progress * -68}px`);
+      stage.style.setProperty("--mark-y", `${progress * 190}px`);
+      stage.style.setProperty(
+        "--progress-width",
+        `${Math.max(0, Math.min(100, (1 - progress) * 50))}%`,
+      );
       animationFrame = 0;
     };
 
@@ -41,6 +59,7 @@ export default function DeviceParallax() {
     return () => {
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
+      revealObserver.disconnect();
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
   }, []);
@@ -52,10 +71,12 @@ export default function DeviceParallax() {
         <span className="product-parallax-orbit" />
       </div>
       <div className="product-device-layer">
-        <img
-          src="/images/product/device-cutout.png"
-          alt="מפיץ הריח 77sense בצבעי לבן ושחור"
-        />
+        <div className="product-device-reveal">
+          <img
+            src="/images/product/device-cutout.png"
+            alt="מפיץ הריח 77sense בצבעי לבן ושחור"
+          />
+        </div>
       </div>
       <figcaption>
         <span>77sense · scent system</span>
