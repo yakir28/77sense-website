@@ -1,3 +1,5 @@
+import ScentExperience from "./ScentExperience";
+
 const audiences = [
   {
     number: "01",
@@ -21,39 +23,6 @@ const steps = [
   ["התאמת ניחוח", "בוחרים יחד את משפחת הריח שמתאימה לזהות המקום."],
   ["התקנה מקצועית", "מתקינים ומכוונים את המערכת לפיזור מדויק ואחיד."],
   ["שירות חודשי", "אנחנו מגיעים, ממלאים, מתחזקים ודואגים שהכול יעבוד."],
-];
-
-const scents = [
-  {
-    code: "77/01",
-    hebrew: "בראשית",
-    english: "BERESHIT",
-    image: "/images/scents/bereshit.png",
-  },
-  {
-    code: "77/02",
-    hebrew: "כרמים",
-    english: "KERAMIM",
-    image: "/images/scents/keramim.png",
-  },
-  {
-    code: "77/03",
-    hebrew: "בלאק יסמין",
-    english: "BLACK JASMINE",
-    image: "/images/scents/black-jasmine.png",
-  },
-  {
-    code: "77/04",
-    hebrew: "רויאל ביץ׳",
-    english: "ROYAL BEACH",
-    image: "/images/scents/royal-beach.png",
-  },
-  {
-    code: "77/05",
-    hebrew: "אורבן פולס",
-    english: "URBAN PULSE",
-    image: "/images/scents/urban-pulse.png",
-  },
 ];
 
 export default function Home() {
@@ -233,22 +202,7 @@ export default function Home() {
             ובחרו את התחושה שתרצו להכניס לחלל.
           </p>
         </div>
-        <div className="scent-grid">
-          {scents.map((scent) => (
-            <article className="scent-card" key={scent.code}>
-              <div className="scent-image">
-                <img src={scent.image} alt={`שמן ריח ${scent.hebrew} של 77sense`} />
-              </div>
-              <div className="scent-meta">
-                <span>{scent.code}</span>
-                <div>
-                  <h3>{scent.hebrew}</h3>
-                  <p>{scent.english}</p>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ScentExperience />
         <div className="collection-cta">
           <p>לא בטוחים איזה ריח מתאים לחלל שלכם?</p>
           <a href="#contact" className="primary-button dark-button">
