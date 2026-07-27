@@ -558,10 +558,37 @@ nav a:hover::after,
   line-height: 1.8;
 }
 
+.scent-gallery-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 55px;
+  padding: 105px clamp(24px, 8vw, 130px) 95px;
+  background: #f1f0ec;
+  color: var(--ink);
+}
+
+.scent-gallery-intro h2 {
+  margin: 0;
+  font-size: clamp(44px, 5vw, 72px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.scent-gallery-intro > p {
+  max-width: 460px;
+  margin: 0 0 7px;
+  color: #64615b;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
 .scent-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  border-top: 1px solid rgba(255,255,255,.16);
+  padding-top: 28px;
+  background: #090909;
   border-bottom: 1px solid rgba(255,255,255,.16);
 }
 
@@ -838,6 +865,12 @@ footer > a:last-child {
     padding: 95px 24px;
   }
 
+  .scent-gallery-intro {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 75px 24px 65px;
+  }
+
   .scent-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -895,6 +928,7 @@ footer > a:last-child {
   .section-heading h2,
   .process h2,
   .collection-overlay h2,
+  .scent-gallery-intro h2,
   .contact h2 {
     font-size: 41px;
   }

@@ -223,6 +223,16 @@ export default function Home() {
             </p>
           </div>
         </div>
+        <div className="scent-gallery-intro">
+          <div>
+            <p className="section-label">THE SCENTS</p>
+            <h2>הכירו כל ניחוח.</h2>
+          </div>
+          <p>
+            חמש חתימות שונות, כל אחת עם אופי משלה. עברו בין הריחות
+            ובחרו את התחושה שתרצו להכניס לחלל.
+          </p>
+        </div>
         <div className="scent-grid">
           {scents.map((scent) => (
             <article className="scent-card" key={scent.code}>
