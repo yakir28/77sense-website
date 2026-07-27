@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 272 240" role="img" aria-labelledby="title">
+  <title id="title">סמל 77sense</title>
+  <g fill="none" stroke="#F5F3EE" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M30 48H130L76 192" stroke-width="18"/>
+    <path d="M166 48H258L194 192" stroke-width="18"/>
+    <path d="M132 72C143 58 154 52 174 50" stroke-width="6"/>
+  </g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">77sense</title>
+  <rect width="512" height="512" rx="104" fill="#0A0A0A"/>
+  <g
+    fill="none"
+    stroke="#F5F3EE"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+    transform="translate(52 76) scale(1.5)"
+  >
+    <path d="M30 48H130L76 192" stroke-width="18"/>
+    <path d="M166 48H258L194 192" stroke-width="18"/>
+  </g>
+</svg>

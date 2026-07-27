@@ -14,8 +14,11 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="77sense עמוד הבית">
-          <span className="brand-number">77</span>
-          <span className="brand-word">SENSE</span>
+          <img
+            className="brand-logo"
+            src="/images/brand/77sense-logo-selected-transparent-trimmed.png"
+            alt=""
+          />
         </a>
         <nav aria-label="ניווט ראשי">
           <a href="#service">השירות</a>
@@ -224,9 +227,12 @@ export default function Home() {
       </section>
 
       <footer>
-        <a className="brand footer-brand" href="#top">
-          <span className="brand-number">77</span>
-          <span className="brand-word">SENSE</span>
+        <a className="brand footer-brand" href="#top" aria-label="77sense עמוד הבית">
+          <img
+            className="brand-logo"
+            src="/images/brand/77sense-logo-selected-transparent-trimmed.png"
+            alt=""
+          />
         </a>
         <p>פתרונות בישום מקצועיים לעסקים · שירות בפריסה ארצית</p>
         <a href="#top">חזרה למעלה ↑</a>
