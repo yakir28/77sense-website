@@ -157,24 +157,12 @@ export default function Home() {
             פרטים שחורים ופיזור ניחוח שנשאר באוויר — לא בעין.
           </p>
         </div>
-        <div className="product-mosaic">
-          <figure className="product-shot product-shot-wide">
-            <img src="/images/product/black-studio.png" alt="מפיץ 77sense על רקע שחור" />
-            <figcaption><span>01</span> חתימת העיצוב של 77sense</figcaption>
-          </figure>
-          <figure className="product-shot product-shot-tall">
-            <img src="/images/product/white-architectural.png" alt="מפיץ 77sense בסטודיו לבן" />
-            <figcaption><span>02</span> לבן. שחור. מדויק.</figcaption>
-          </figure>
-          <figure className="product-shot">
-            <img src="/images/product/outlet-detail.png" alt="תקריב פיית הפיזור של 77sense" />
-            <figcaption><span>03</span> פיזור עדין ואחיד</figcaption>
-          </figure>
-          <figure className="product-shot">
-            <img src="/images/product/black-white-signature.png" alt="מפיץ 77sense בשפת שחור לבן" />
-            <figcaption><span>04</span> נוצר להשתלב בכל חלל</figcaption>
-          </figure>
-        </div>
+        <figure className="product-cutout">
+          <img
+            src="/images/product/device-cutout.png"
+            alt="מפיץ הריח 77sense בצבעי לבן ושחור"
+          />
+        </figure>
       </section>
 
       <section className="solutions" id="solutions">

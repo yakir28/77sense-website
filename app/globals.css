@@ -389,58 +389,19 @@ nav a:hover::after,
   color: rgba(255,255,255,.58);
 }
 
-.product-mosaic {
+.product-cutout {
   display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  gap: 18px;
-  margin-top: 80px;
+  place-items: center;
+  min-height: 610px;
+  margin: 55px 0 0;
 }
 
-.product-shot {
-  position: relative;
-  overflow: hidden;
-  min-height: 380px;
-  margin: 0;
-  background: #111;
-}
-
-.product-shot-wide {
-  grid-row: span 2;
-  min-height: 778px;
-}
-
-.product-shot img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  transition: transform .65s ease;
-}
-
-.product-shot:hover img {
-  transform: scale(1.025);
-}
-
-.product-shot figcaption {
-  position: absolute;
-  z-index: 2;
-  right: 22px;
-  left: 22px;
-  bottom: 18px;
-  display: flex;
-  justify-content: space-between;
-  padding-top: 14px;
-  border-top: 1px solid rgba(255,255,255,.32);
-  color: rgba(255,255,255,.82);
-  font-size: 12px;
-  text-shadow: 0 1px 10px rgba(0,0,0,.8);
-}
-
-.product-shot figcaption span {
-  order: 2;
-  font-family: var(--font-manrope);
-  font-size: 10px;
+.product-cutout img {
+  display: block;
+  width: min(100%, 1050px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, .42));
 }
 
 .solutions {
@@ -840,17 +801,6 @@ footer > a:last-child {
     flex-direction: column;
   }
 
-  .product-mosaic {
-    grid-template-columns: 1fr;
-    margin-top: 55px;
-  }
-
-  .product-shot,
-  .product-shot-wide {
-    min-height: 540px;
-    grid-row: auto;
-  }
-
   .audience-grid {
     grid-template-columns: 1fr;
     margin-top: 50px;
@@ -957,9 +907,9 @@ footer > a:last-child {
     min-height: 580px;
   }
 
-  .product-shot,
-  .product-shot-wide {
-    min-height: 430px;
+  .product-cutout {
+    min-height: 350px;
+    margin-top: 40px;
   }
 
   .scent-grid {
