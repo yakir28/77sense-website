@@ -26,6 +26,8 @@ export default function DeviceParallax() {
     }
 
     let animationFrame = 0;
+    let emissionTimer = 0;
+    let lastScrollY = window.scrollY;
 
     const update = () => {
       const rect = stage.getBoundingClientRect();
@@ -48,18 +50,36 @@ export default function DeviceParallax() {
       animationFrame = 0;
     };
 
-    const requestUpdate = () => {
+    const handleScroll = () => {
       if (!animationFrame) animationFrame = window.requestAnimationFrame(update);
+
+      const rect = stage.getBoundingClientRect();
+      const isVisible = rect.bottom > 0 && rect.top < window.innerHeight;
+      const scrollDelta = Math.abs(window.scrollY - lastScrollY);
+      lastScrollY = window.scrollY;
+
+      if (isVisible && scrollDelta > 0) {
+        stage.classList.add("is-emitting");
+        stage.style.setProperty(
+          "--air-strength",
+          `${Math.min(1, .58 + scrollDelta / 42)}`,
+        );
+        window.clearTimeout(emissionTimer);
+        emissionTimer = window.setTimeout(() => {
+          stage.classList.remove("is-emitting");
+        }, 260);
+      }
     };
 
     update();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", update);
 
     return () => {
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", update);
       revealObserver.disconnect();
+      window.clearTimeout(emissionTimer);
       if (animationFrame) window.cancelAnimationFrame(animationFrame);
     };
   }, []);
@@ -72,15 +92,26 @@ export default function DeviceParallax() {
       </div>
       <div className="product-device-layer">
         <div className="product-device-reveal">
-          <img
-            src="/images/product/device-cutout.png"
-            alt="מפיץ הריח 77sense בצבעי לבן ושחור"
-          />
+          <div className="product-device-float">
+            <img
+              src="/images/product/device-cutout.png"
+              alt="מפיץ הריח 77sense בצבעי לבן ושחור"
+            />
+            <div className="product-airflow" aria-hidden="true">
+              <div className="product-airflow-core" />
+              {Array.from({ length: 9 }, (_, index) => (
+                <span key={index} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
       <figcaption>
         <span>77sense · scent system</span>
-        <span>scroll to discover</span>
+        <span className="airflow-caption">
+          <span>scroll to activate</span>
+          <span>airflow active</span>
+        </span>
       </figcaption>
     </figure>
   );
