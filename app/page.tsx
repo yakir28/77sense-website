@@ -1,23 +1,6 @@
 import ScentExperience from "./ScentExperience";
 import DeviceParallax from "./DeviceParallax";
-
-const audiences = [
-  {
-    number: "01",
-    title: "בנייני משרדים ולובי",
-    text: "רושם ראשון מדויק ועקבי בכל כניסה לבניין.",
-  },
-  {
-    number: "02",
-    title: "חברות ומשרדים",
-    text: "סביבת עבודה נעימה שמשדרת איכות לעובדים ולאורחים.",
-  },
-  {
-    number: "03",
-    title: "חברות ניהול",
-    text: "פתרון אחיד, מתופעל ושקט למספר נכסים בפריסה ארצית.",
-  },
-];
+import SolutionsExperience from "./SolutionsExperience";
 
 const steps = [
   ["אפיון החלל", "מבינים את גודל החלל, התנועה בו והאווירה שתרצו ליצור."],
@@ -141,18 +124,7 @@ export default function Home() {
             לאופי החלל ולכמות האנשים שעוברים בו.
           </p>
         </div>
-        <div className="audience-grid">
-          {audiences.map((audience) => (
-            <article key={audience.number}>
-              <span>{audience.number}</span>
-              <div>
-                <h3>{audience.title}</h3>
-                <p>{audience.text}</p>
-              </div>
-              <span className="card-arrow" aria-hidden="true">↙</span>
-            </article>
-          ))}
-        </div>
+        <SolutionsExperience />
       </section>
 
       <section className="process" id="process">
