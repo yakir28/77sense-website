@@ -400,7 +400,7 @@ nav a:hover::after,
   --air-strength: .7;
   position: relative;
   display: grid;
-  min-height: 720px;
+  min-height: 900px;
   margin: 55px 0 0;
   place-items: center;
   overflow: hidden;
@@ -485,6 +485,8 @@ nav a:hover::after,
 
 .product-device-layer {
   width: min(68%, 820px);
+  align-self: end;
+  margin-bottom: 45px;
   transform:
     translate3d(0, var(--device-y), 70px)
     rotateX(var(--device-tilt-x))
@@ -527,7 +529,7 @@ nav a:hover::after,
   bottom: 86.5%;
   left: 69%;
   width: clamp(105px, 14vw, 205px);
-  height: clamp(180px, 23vw, 330px);
+  height: clamp(150px, 18vw, 250px);
   opacity: 0;
   transform: translateX(-50%) rotateX(-9deg) translateZ(85px);
   transform-origin: 50% 100%;
@@ -1912,12 +1914,13 @@ footer > a:last-child {
   }
 
   .product-parallax {
-    min-height: 430px;
+    min-height: 560px;
     margin-top: 40px;
   }
 
   .product-device-layer {
     width: 90%;
+    margin-bottom: 25px;
   }
 
   .product-parallax-orbit {
