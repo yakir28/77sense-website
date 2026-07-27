@@ -1,4 +1,5 @@
 import ScentExperience from "./ScentExperience";
+import DeviceParallax from "./DeviceParallax";
 
 const audiences = [
   {
@@ -126,12 +127,7 @@ export default function Home() {
             פרטים שחורים ופיזור ניחוח שנשאר באוויר — לא בעין.
           </p>
         </div>
-        <figure className="product-cutout">
-          <img
-            src="/images/product/device-cutout.png"
-            alt="מפיץ הריח 77sense בצבעי לבן ושחור"
-          />
-        </figure>
+        <DeviceParallax />
       </section>
 
       <section className="solutions" id="solutions">

@@ -389,19 +389,130 @@ nav a:hover::after,
   color: rgba(255,255,255,.58);
 }
 
-.product-cutout {
+.product-parallax {
+  --device-y: 0px;
+  --device-tilt-x: 0deg;
+  --device-tilt-y: 0deg;
+  --halo-y: 0px;
+  --orbit-y: 0px;
+  --mark-y: 0px;
+  position: relative;
   display: grid;
-  place-items: center;
-  min-height: 610px;
+  min-height: 720px;
   margin: 55px 0 0;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1200px;
+  isolation: isolate;
 }
 
-.product-cutout img {
+.product-parallax::before,
+.product-parallax::after {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  background: rgba(255,255,255,.09);
+}
+
+.product-parallax::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+}
+
+.product-parallax::after {
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+}
+
+.product-parallax-atmosphere {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.product-parallax-atmosphere::before {
+  content: "";
+  width: min(65vw, 850px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,.12), rgba(255,255,255,.025) 45%, transparent 70%);
+  transform: translate3d(0, var(--halo-y), 0);
+  transition: transform .08s linear;
+}
+
+.product-parallax-mark {
+  position: absolute;
+  top: 50%;
+  color: rgba(255,255,255,.035);
+  font-family: var(--font-manrope);
+  font-size: clamp(260px, 34vw, 560px);
+  font-weight: 200;
+  line-height: .7;
+  letter-spacing: -.12em;
+  transform: translate3d(-.04em, calc(-50% + var(--mark-y)), 0);
+  user-select: none;
+}
+
+.product-parallax-orbit {
+  position: absolute;
+  width: min(58vw, 770px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 50%;
+  transform: translate3d(0, var(--orbit-y), 0) rotateX(68deg);
+}
+
+.product-parallax-orbit::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 20px rgba(255,255,255,.85);
+}
+
+.product-device-layer {
+  width: min(86%, 1050px);
+  transform:
+    translate3d(0, var(--device-y), 70px)
+    rotateX(var(--device-tilt-x))
+    rotateY(var(--device-tilt-y));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.product-device-layer img {
   display: block;
-  width: min(100%, 1050px);
+  width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 30px 45px rgba(0, 0, 0, .42));
+  filter: drop-shadow(0 42px 50px rgba(0,0,0,.58));
+}
+
+.product-parallax figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 15px;
+  color: rgba(255,255,255,.38);
+  border-top: 1px solid rgba(255,255,255,.16);
+  font-family: var(--font-manrope);
+  font-size: 8px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
 }
 
 .solutions {
@@ -1220,9 +1331,21 @@ footer > a:last-child {
     min-height: 580px;
   }
 
-  .product-cutout {
-    min-height: 350px;
+  .product-parallax {
+    min-height: 430px;
     margin-top: 40px;
+  }
+
+  .product-device-layer {
+    width: 108%;
+  }
+
+  .product-parallax-orbit {
+    width: 92vw;
+  }
+
+  .product-parallax figcaption span:last-child {
+    display: none;
   }
 
   .scent-grid {
@@ -1324,5 +1447,19 @@ footer > a:last-child {
 
   .hero-image {
     animation: none;
+  }
+
+  .product-device-layer,
+  .product-parallax-atmosphere::before {
+    transform: none;
+    transition: none;
+  }
+
+  .product-parallax-mark {
+    transform: translate3d(-.04em, -50%, 0);
+  }
+
+  .product-parallax-orbit {
+    transform: rotateX(68deg);
   }
 }
