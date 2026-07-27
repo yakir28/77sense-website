@@ -126,7 +126,10 @@ export default function ScentExperience() {
               <img src={scent.image} alt="" />
               <span className="scent-discover">
                 לגלות את הריח
-                <span aria-hidden="true">↙</span>
+                <span
+                  className="diagonal-arrow diagonal-arrow-small"
+                  aria-hidden="true"
+                />
               </span>
             </span>
             <span className="scent-meta">

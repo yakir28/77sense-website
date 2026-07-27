@@ -890,9 +890,64 @@ nav a:hover::after,
 }
 
 .card-arrow {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
   align-self: flex-end;
-  font-size: 23px;
+  flex: 0 0 auto;
   transition: transform .35s cubic-bezier(.16, 1, .3, 1);
+}
+
+.diagonal-arrow {
+  position: relative;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+}
+
+.card-arrow::before,
+.diagonal-arrow::before {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 2px;
+  width: 19px;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(-45deg);
+  transform-origin: left center;
+}
+
+.card-arrow::after,
+.diagonal-arrow::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-bottom: 1px solid currentColor;
+  border-left: 1px solid currentColor;
+}
+
+.diagonal-arrow-small {
+  width: 16px;
+  height: 16px;
+}
+
+.diagonal-arrow-small::before {
+  bottom: 2px;
+  left: 1px;
+  width: 13px;
+}
+
+.diagonal-arrow-small::after {
+  bottom: 2px;
+  left: 1px;
+  width: 5px;
+  height: 5px;
 }
 
 .audience-card:hover .card-arrow,

@@ -120,7 +120,7 @@ export default function SolutionsExperience() {
               <strong>{solution.title}</strong>
               <small>{solution.text}</small>
             </span>
-            <span className="card-arrow" aria-hidden="true">↙</span>
+            <span className="card-arrow" aria-hidden="true" />
             <span className="audience-card-action">לגלות את הפתרון</span>
           </button>
         ))}

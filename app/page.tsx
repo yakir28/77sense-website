@@ -25,7 +25,10 @@ export default function Home() {
         </nav>
         <a className="header-cta" href="#contact">
           לתיאום ייעוץ
-          <span aria-hidden="true">↙</span>
+          <span
+            className="diagonal-arrow diagonal-arrow-small"
+            aria-hidden="true"
+          />
         </a>
       </header>
 
