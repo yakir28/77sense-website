@@ -47,7 +47,7 @@ export default function SiteMotion() {
     // phone hero bottle row: opens on the middle bottle, not at the edge
     const arc = document.querySelector<HTMLElement>(".bottle-arc");
     if (arc && window.matchMedia("(max-width: 900px)").matches) {
-      const cards = arc.querySelectorAll<HTMLElement>(".arc-card");
+      const cards = Array.from(arc.querySelectorAll<HTMLElement>(".arc-card")).filter((c) => c.offsetParent !== null);
       const middle = cards[Math.floor(cards.length / 2)];
       if (middle) {
         const a = arc.getBoundingClientRect();

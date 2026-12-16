@@ -9,13 +9,16 @@ import LeadForm from "./LeadForm";
 import Testimonials, { type Testimonial } from "./Testimonials";
 
 type ArcCard =
-  | { kind: "bottle"; key: string; name: string; code: string }
+  | { kind: "bottle"; key: string; name: string; code: string; desktopOnly?: boolean }
   | { kind: "info"; key: string; label: string; value: string; note: string };
 
+// desktop shows all five; phones show the middle three
 const arcCards: ArcCard[] = [
+  { kind: "bottle", key: "bereshit", name: "בראשית", code: "77/01", desktopOnly: true },
   { kind: "bottle", key: "royal-beach", name: "רויאל ביץ׳", code: "77/04" },
   { kind: "bottle", key: "black-jasmine", name: "בלאק יסמין", code: "77/03" },
   { kind: "bottle", key: "victorias-secret", name: "ויקטוריה סיקרט", code: "77/05" },
+  { kind: "bottle", key: "factory-54", name: "Factory 54", code: "77/06", desktopOnly: true },
 ];
 
 // invented placeholder names, not real companies
@@ -124,7 +127,11 @@ export default function Home() {
                 zIndex: 10 - depth,
               } as CSSProperties;
               return card.kind === "bottle" ? (
-                <figure className="arc-card arc-bottle" style={style} key={card.key}>
+                <figure
+                  className={`arc-card arc-bottle${card.desktopOnly ? " arc-desktop-only" : ""}`}
+                  style={style}
+                  key={card.key}
+                >
                   <button
                     type="button"
                     className="arc-card-inner arc-open"

@@ -3715,10 +3715,27 @@ html.menu-open .whatsapp-float { display: none; }
 }
 
 /* lead form states */
-.lead-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.lead-form .lead-honeypot {
+  position: absolute !important;
+  inset: 0 auto auto 0;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
 .lead-form button[disabled] { opacity: .7; cursor: progress; }
 .lead-error { margin: 4px 0 0; color: #b4232f; font-size: 15px; }
 .lead-error a { color: inherit; text-decoration: underline; }
 .lead-sent { display: grid; gap: 8px; align-content: center; }
 .lead-sent strong { font-family: var(--font-display), sans-serif; font-size: 26px; font-weight: 500; color: var(--ink); }
 .lead-sent p { margin: 0; color: var(--muted); font-size: 17px; }
+
+/* hero: the two outer bottles are for wide screens only */
+@media (max-width: 900px) {
+  .arc-desktop-only { display: none; }
+}
+.lead-form.lead-form-min { position: relative; }
