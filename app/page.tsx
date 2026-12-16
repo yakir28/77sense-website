@@ -18,15 +18,6 @@ const arcCards: ArcCard[] = [
 ];
 
 // invented placeholder names, not real companies
-const clientLogos: { name: string; mark: ReactNode }[] = [
-  { name: "Novaro", mark: <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2.4" /> },
-  { name: "Halden Towers", mark: <path d="M5 20V8l7-4 7 4v12M9 20v-6h6v6" fill="none" stroke="currentColor" strokeWidth="2" /> },
-  { name: "Orlo Offices", mark: <path d="M4 12a8 8 0 0 1 16 0M8 12a4 4 0 0 1 8 0" fill="none" stroke="currentColor" strokeWidth="2.2" /> },
-  { name: "Atrium Nine", mark: <path d="M12 3 21 20H3z" fill="none" stroke="currentColor" strokeWidth="2" /> },
-  { name: "Kestra Group", mark: <path d="M4 4h7v7H4zM13 13h7v7h-7z" fill="currentColor" /> },
-  { name: "Velora Living", mark: <path d="M4 5l8 14 8-14" fill="none" stroke="currentColor" strokeWidth="2.4" /> },
-  { name: "Lumea", mark: <path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" /> },
-];
 
 // shape sets the tile size in the mosaic: wide = 2x2, tall = 1x2, base = 1x1
 const installs: { src: string; alt: string; shape: "wide" | "tall" | "base" }[] = [
@@ -115,7 +106,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="bottle-arc" aria-label="חמשת הניחוחות של 77sense">
+          <div className="bottle-arc" aria-label="הניחוחות של 77sense">
             {arcCards.map((card, index) => {
               const offset = index - (arcCards.length - 1) / 2;
               const depth = Math.abs(offset);
@@ -147,22 +138,7 @@ export default function Home() {
             })}
           </div>
 
-          <p className="hero-facts">5 ריחות לבחירה · מילוי כל חודש · בכל הארץ</p>
-        </div>
-      </section>
-
-      {/* Client logos: invented placeholder names, not real clients. Replace with real client logos (with their permission) before launch. */}
-      <section className="logo-strip" aria-label="עסקים שעובדים איתנו">
-        <p className="logo-strip-label">עסקים שכבר מריחים טוב</p>
-        <div className="logo-marquee">
-          <div className="logo-track">
-            {[...clientLogos, ...clientLogos].map((logo, index) => (
-              <span className="client-logo" key={`${logo.name}-${index}`} aria-hidden={index >= clientLogos.length}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">{logo.mark}</svg>
-                {logo.name}
-              </span>
-            ))}
-          </div>
+          <p className="hero-facts">מגוון ריחות לבחירה · מילוי כל חודש · בכל הארץ</p>
         </div>
       </section>
 
@@ -258,7 +234,7 @@ export default function Home() {
 
       <section className="scent-collection" id="scents">
         <div className="scent-gallery-intro" data-reveal>
-          <h2>חמישה ריחות.<br />בוחרים אחד.</h2>
+          <h2>מגוון ריחות.<br />בוחרים אחד.</h2>
         </div>
         <ScentExperience />
         <div className="collection-cta" data-reveal>

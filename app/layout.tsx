@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const origin = `${protocol}://${host}`;
   const title = "77sense | מערכות בישום וקולקציית ריחות";
   const description =
-    "מערכות בישום יוקרתיות למשרדים, בניינים ובתים, עם חמש חתימות ריח ושירות חודשי מלא בכל הארץ.";
+    "מערכות בישום יוקרתיות למשרדים, בניינים ובתים, עם מגוון חתימות ריח ושירות חודשי מלא בכל הארץ.";
 
   return {
     title,
