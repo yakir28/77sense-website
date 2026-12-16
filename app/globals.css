@@ -3666,3 +3666,50 @@ html.menu-open .whatsapp-float { display: none; }
   .lightbox-prev { right: auto; left: calc(50% + 10px); }
   .lightbox-next { left: auto; right: calc(50% + 10px); }
 }
+
+/* scents: a slider on every screen; desktop shows 4 cards with arrows above the row */
+.scent-collection .scent-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.scent-collection .scent-grid::-webkit-scrollbar { display: none; }
+.scent-collection .scent-card { scroll-snap-align: start; }
+.scent-slider-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin: 0 0 20px;
+}
+.scent-slider-btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 240, 231, .22);
+  background: rgba(243, 240, 231, .06);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background .25s, opacity .25s, transform .2s;
+}
+.scent-slider-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.scent-slider-btn:hover:not(:disabled) { background: rgba(243, 240, 231, .16); }
+.scent-slider-btn:active:not(:disabled) { transform: scale(.94); }
+.scent-slider-btn:disabled { opacity: .3; cursor: default; }
+.scent-slider-btn:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+@media (max-width: 1100px) and (min-width: 901px) {
+  .scent-collection .scent-grid { grid-auto-columns: calc((100% - 32px) / 3); }
+}
+@media (max-width: 900px) {
+  .scent-slider-nav { display: none; }
+  .scent-collection .scent-grid { grid-auto-columns: 62%; }
+}
+@media (max-width: 900px) and (min-width: 541px) {
+  .scent-collection .scent-grid { grid-auto-columns: 38%; }
+}

@@ -166,9 +166,54 @@ export default function ScentExperience() {
 
   const activeScent = activeIndex === null ? null : scents[activeIndex];
 
+  // the scent row is a slider: the arrows move it one card at a time (RTL: "next" goes left)
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
+  const slideTargetRef = useRef<number | null>(null);
+  const slideTimerRef = useRef<number | undefined>(undefined);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const update = () => {
+      const max = grid.scrollWidth - grid.clientWidth;
+      const pos = Math.abs(grid.scrollLeft);
+      setEdges({ start: pos < 4, end: pos > max - 4 });
+    };
+    update();
+    grid.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      grid.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  const slide = (direction: 1 | -1) => {
+    const grid = gridRef.current;
+    const card = grid?.querySelector<HTMLElement>(".scent-card");
+    if (!grid || !card) return;
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+    const stepWidth = card.offsetWidth + gap;
+    const max = grid.scrollWidth - grid.clientWidth;
+    // count from the card the row is on (or heading to), so quick clicks add up instead of cutting each other off
+    const from = Math.round((slideTargetRef.current ?? Math.abs(grid.scrollLeft)) / stepWidth);
+    const target = Math.min(max, Math.max(0, (from + direction) * stepWidth));
+    slideTargetRef.current = target;
+    window.clearTimeout(slideTimerRef.current);
+    slideTimerRef.current = window.setTimeout(() => (slideTargetRef.current = null), 700);
+    grid.scrollTo({ left: -target, behavior: "smooth" });
+  };
+
   return (
     <>
-      <div className="scent-grid">
+      <div className="scent-slider-nav">
+        <button type="button" className="scent-slider-btn" onClick={() => slide(-1)} disabled={edges.start} aria-label="הריחות הקודמים">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <button type="button" className="scent-slider-btn" onClick={() => slide(1)} disabled={edges.end} aria-label="הריחות הבאים">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+      </div>
+      <div className="scent-grid" ref={gridRef}>
         {scents.map((scent, index) => (
           <button
             className="scent-card"
