@@ -49,14 +49,15 @@ const scents = [
   },
   {
     code: "77/05",
-    hebrew: "אורבן פולס",
-    english: "URBAN PULSE",
-    image: "/images/scents/urban-pulse.png",
-    headline: "מודרני ומלא אנרגיה.",
+    hebrew: "ויקטוריה סיקרט",
+    english: "VICTORIA'S SECRET",
+    image: "/images/scents/victorias-secret.png",
+    // Draft copy: confirm the scent's character and best-fit spaces with the business.
+    headline: "מתוק ונשי.",
     story:
-      "ריח עכשווי שנותן למקום אנרגיה טובה.",
-    character: ["מודרני", "אנרגטי", "חד"],
-    spaces: "חללי עבודה, חדרי כושר וחנויות",
+      "ריח רך ומפנק שמרגיש כמו בוטיק יוקרתי.",
+    character: ["מתוק", "נשי", "מפנק"],
+    spaces: "חנויות, סלונים וקליניקות",
   },
   {
     code: "77/06",
@@ -69,6 +70,30 @@ const scents = [
       "ריח עם סטייל, כמו בכניסה לחנות אופנה יוקרתית.",
     character: ["אופנתי", "נקי", "יוקרתי"],
     spaces: "חנויות אופנה, בוטיקים ולובאים",
+  },
+  {
+    code: "77/07",
+    hebrew: "אדידס",
+    english: "ADIDAS",
+    image: "/images/scents/adidas.png",
+    // Draft copy: confirm the scent's character and best-fit spaces with the business.
+    headline: "ספורטיבי ורענן.",
+    story:
+      "ריח נקי ומלא אנרגיה, שמרגיש כמו חנות ספורט חדשה.",
+    character: ["ספורטיבי", "רענן", "אנרגטי"],
+    spaces: "חדרי כושר, חנויות ומשרדים",
+  },
+  {
+    code: "77/08",
+    hebrew: "מלון פאטל",
+    english: "HOTEL PATEL",
+    image: "/images/scents/hotel-patel.png",
+    // Draft copy: confirm the scent's character and best-fit spaces with the business.
+    headline: "אירוח של מלון בוטיק.",
+    story:
+      "ריח מלון חמים ומזמין, שגורם לאורחים להרגיש שהגיעו למקום טוב.",
+    character: ["מזמין", "חמים", "אלגנטי"],
+    spaces: "מלונות, לובאים וחדרי המתנה",
   },
 ];
 

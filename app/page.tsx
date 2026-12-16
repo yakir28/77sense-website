@@ -5,23 +5,24 @@ import type { CSSProperties, ReactNode } from "react";
 import SiteMotion from "./SiteMotion";
 import MobileNav from "./MobileNav";
 import InstallsGallery, { type InstallShot } from "./InstallsGallery";
+import Testimonials, { type Testimonial } from "./Testimonials";
 
 type ArcCard =
   | { kind: "bottle"; key: string; name: string; code: string }
   | { kind: "info"; key: string; label: string; value: string; note: string };
 
 const arcCards: ArcCard[] = [
-  { kind: "bottle", key: "urban-pulse", name: "אורבן פולס", code: "77/05" },
   { kind: "bottle", key: "royal-beach", name: "רויאל ביץ׳", code: "77/04" },
   { kind: "bottle", key: "black-jasmine", name: "בלאק יסמין", code: "77/03" },
-  { kind: "bottle", key: "keramim", name: "כרמים", code: "77/02" },
-  { kind: "bottle", key: "bereshit", name: "בראשית", code: "77/01" },
-  { kind: "bottle", key: "factory-54", name: "Factory 54", code: "77/06" },
+  { kind: "bottle", key: "victorias-secret", name: "ויקטוריה סיקרט", code: "77/05" },
 ];
 
 // invented placeholder names, not real companies
 
 // shape sets the tile size in the mosaic: wide = 2x2, tall = 1x2, base = 1x1
+// Real customer reviews only, with their permission. The section stays hidden while this list is empty.
+const testimonials: Testimonial[] = [];
+
 const installs: InstallShot[] = [
   { src: "jaffa-hotel", alt: "מכשיר ריח על דלפק קבלה של מלון בוטיק ביפו", shape: "wide" },
   { src: "hotel-wood-slats", alt: "מכשיר קיר על קיר עץ בלובי של מלון", shape: "tall" },
@@ -229,6 +230,8 @@ export default function Home() {
         </button>
       </section>
 
+      <Testimonials items={testimonials} />
+
       <section className="scent-collection" id="scents">
         <div className="scent-gallery-intro" data-reveal>
           <h2>מגוון ריחות.<br />בוחרים אחד.</h2>
@@ -281,6 +284,18 @@ export default function Home() {
       </footer>
       <a className="back-to-top" href="#top" aria-label="חזרה לראש העמוד" data-back-to-top>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </a>
+      <a
+        className="whatsapp-float"
+        href="https://wa.link/2zedof"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="דברו איתנו בוואטסאפ"
+      >
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16.02 3C8.84 3 3 8.83 3 16c0 2.3.6 4.53 1.75 6.5L3 29l6.68-1.74A13 13 0 0 0 16.02 29C23.2 29 29 23.17 29 16S23.2 3 16.02 3Zm0 23.8c-2.02 0-4-.54-5.72-1.57l-.41-.24-3.96 1.03 1.06-3.86-.27-.4A10.77 10.77 0 0 1 5.2 16c0-5.96 4.85-10.8 10.82-10.8 5.96 0 10.8 4.84 10.8 10.8 0 5.96-4.84 10.8-10.8 10.8Zm5.93-8.09c-.33-.16-1.93-.95-2.23-1.06-.3-.11-.52-.16-.73.16-.22.33-.84 1.06-1.03 1.28-.19.22-.38.24-.7.08-.33-.16-1.38-.51-2.62-1.62-.97-.86-1.62-1.93-1.81-2.25-.19-.33-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.33.33-.54.11-.22.05-.41-.03-.57-.08-.16-.73-1.76-1-2.41-.26-.63-.53-.55-.73-.56h-.62c-.22 0-.57.08-.87.41-.3.33-1.14 1.11-1.14 2.71 0 1.6 1.17 3.15 1.33 3.36.16.22 2.3 3.5 5.56 4.91.78.34 1.39.54 1.86.69.78.25 1.5.21 2.06.13.63-.09 1.93-.79 2.2-1.55.27-.76.27-1.41.19-1.55-.08-.13-.3-.21-.62-.37Z" />
+        </svg>
+        <span>דברו איתנו</span>
       </a>
       <SiteMotion />
     </main>
