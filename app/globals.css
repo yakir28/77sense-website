@@ -3713,3 +3713,12 @@ html.menu-open .whatsapp-float { display: none; }
 @media (max-width: 900px) and (min-width: 541px) {
   .scent-collection .scent-grid { grid-auto-columns: 38%; }
 }
+
+/* lead form states */
+.lead-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.lead-form button[disabled] { opacity: .7; cursor: progress; }
+.lead-error { margin: 4px 0 0; color: #b4232f; font-size: 15px; }
+.lead-error a { color: inherit; text-decoration: underline; }
+.lead-sent { display: grid; gap: 8px; align-content: center; }
+.lead-sent strong { font-family: var(--font-display), sans-serif; font-size: 26px; font-weight: 500; color: var(--ink); }
+.lead-sent p { margin: 0; color: var(--muted); font-size: 17px; }

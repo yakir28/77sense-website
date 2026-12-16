@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from "react";
 import SiteMotion from "./SiteMotion";
 import MobileNav from "./MobileNav";
 import InstallsGallery, { type InstallShot } from "./InstallsGallery";
+import LeadForm from "./LeadForm";
 import Testimonials, { type Testimonial } from "./Testimonials";
 
 type ArcCard =
@@ -256,31 +257,7 @@ export default function Home() {
           <h2 data-reveal>רוצים שהמקום שלכם יריח טוב?</h2>
           <p data-reveal>השאירו שם וטלפון, ונחזור אליכם עם הצעת מחיר.</p>
         </div>
-        {/* Form sending is not wired yet: connect it to the business inbox or CRM before launch. */}
-        <form className="lead-form lead-form-min" data-reveal>
-          <label className="line-field">
-            <span>שם</span>
-            <input type="text" name="name" autoComplete="name" required />
-          </label>
-          <label className="line-field">
-            <span>טלפון</span>
-            <input type="tel" name="phone" autoComplete="tel" inputMode="tel" dir="ltr" pattern="[0-9+\-\s]{9,}" required />
-          </label>
-          <label className="line-field">
-            <span>סוג העסק</span>
-            <select name="space" defaultValue="" required>
-              <option value="" disabled>בחרו</option>
-              <option>משרד</option>
-              <option>בניין או לובי</option>
-              <option>חנות</option>
-              <option>אחר</option>
-            </select>
-          </label>
-          <button type="submit">
-            שלחו
-            <span aria-hidden="true">←</span>
-          </button>
-        </form>
+        <LeadForm />
       </section>
 
       <footer className="site-footer">
