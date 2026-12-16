@@ -190,6 +190,7 @@ export default function Home() {
             <li data-reveal>מכשיר ריח מקצועי בהשכרה</li>
             <li data-reveal>עוזרים לבחור ריח וכמה חזק הוא יהיה</li>
             <li data-reveal>מילוי ובדיקה כל חודש</li>
+            <li data-reveal>תחזוקה וניקוי מסננים כל חודש</li>
             <li data-reveal>מגיעים לכל הארץ</li>
           </ul>
         </div>
