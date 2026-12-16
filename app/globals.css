@@ -3541,3 +3541,34 @@ html.menu-open .whatsapp-float { display: none; }
   .testimonials-float, .testimonials-track { animation: none; }
   .testimonials-row { overflow-x: auto; }
 }
+
+/* phone: the bottles rise in one after another, then keep their soft bob */
+@keyframes arc-in-row { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  .arc-card { animation: arc-in-row .9s var(--ease-out) calc(.35s + var(--d)) both; }
+  .arc-card-inner { animation: arc-bob 6.5s ease-in-out var(--bob) infinite; }
+}
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .arc-card, .arc-card-inner { animation: none; }
+}
+@media (max-width: 900px) {
+  .bottle-arc { padding-top: 16px; padding-bottom: 30px; overflow-y: hidden; }
+}
+/* phone sliders scroll sideways only: no inner vertical scroll that could catch a vertical swipe */
+@media (max-width: 900px) {
+  .bottle-arc, .statement-clips, .audience-grid, .scent-collection .scent-grid {
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* phones: use the visible screen height so the pinned device section never jumps when the address bar moves */
+@supports (height: 100svh) {
+  .device-sticky { height: 100svh; }
+  @media (max-width: 900px) {
+    .device-stage { height: 170svh; }
+    .device-notes { bottom: 9svh; }
+  }
+}

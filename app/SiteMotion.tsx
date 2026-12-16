@@ -55,26 +55,64 @@ export default function SiteMotion() {
       blocks.forEach((b) => b.classList.add("is-in"));
     } else {
       root.classList.add("motion-ready");
+      // a block inside a sideways slider is revealed together with its slider, so swiping never shows empty cards
+      const sliderOf = (el: HTMLElement) => {
+        let p = el.parentElement;
+        while (p && p !== document.body) {
+          const ox = getComputedStyle(p).overflowX;
+          if (ox === "auto" || ox === "scroll") return p;
+          p = p.parentElement;
+        }
+        return null;
+      };
+      const targets = new Map<Element, HTMLElement[]>();
+      blocks.forEach((b) => {
+        const key = sliderOf(b) ?? b;
+        const list = targets.get(key);
+        if (list) list.push(b);
+        else targets.set(key, [b]);
+      });
+      const reveal = (key: Element) => {
+        targets.get(key)?.forEach((b) => b.classList.add("is-in"));
+        targets.delete(key);
+      };
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             if (!e.isIntersecting) continue;
-            e.target.classList.add("is-in");
+            reveal(e.target);
             io.unobserve(e.target);
           }
         },
-        { rootMargin: "0px 0px -10% 0px", threshold: 0.12 },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
       );
-      blocks.forEach((b) => io.observe(b));
-      // nothing stays hidden if the observer never fires
-      const safety = window.setTimeout(() => {
-        blocks.forEach((b) => {
-          if (b.getBoundingClientRect().top < window.innerHeight) b.classList.add("is-in");
+      targets.forEach((_, key) => io.observe(key));
+      // a fast flick can carry a block past the screen between two frames: anything already scrolled to is shown
+      let ticking = false;
+      const sweep = () => {
+        ticking = false;
+        const limit = window.innerHeight * 0.92;
+        targets.forEach((_, key) => {
+          if (key.getBoundingClientRect().top < limit) {
+            reveal(key);
+            io.unobserve(key);
+          }
         });
-      }, 1800);
+      };
+      const onSweep = () => {
+        if (!ticking) {
+          ticking = true;
+          window.setTimeout(sweep, 60);
+        }
+      };
+      window.addEventListener("scroll", onSweep, { passive: true });
+      window.addEventListener("resize", onSweep);
+      const safety = window.setTimeout(sweep, 1800);
       cleanups.push(() => {
         io.disconnect();
         window.clearTimeout(safety);
+        window.removeEventListener("scroll", onSweep);
+        window.removeEventListener("resize", onSweep);
       });
     }
 
