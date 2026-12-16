@@ -3660,3 +3660,9 @@ html.menu-open .whatsapp-float { display: none; }
 .arc-open:hover img { transform: scale(1.03); }
 .arc-open:active { scale: .97; }
 .arc-open:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+
+/* phone lightbox: "previous" (>) on the right of centre, "next" (<) on the left, as RTL reads */
+@media (max-width: 900px) {
+  .lightbox-prev { right: auto; left: calc(50% + 10px); }
+  .lightbox-next { left: auto; right: calc(50% + 10px); }
+}
