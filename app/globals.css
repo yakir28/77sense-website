@@ -3355,3 +3355,5 @@ footer.site-footer a:hover { text-decoration-color: var(--ink); }
   /* keep the policy link clear of the back-to-top button in the bottom-left corner */
   footer.site-footer { padding-left: max(110px, 5vw); }
 }
+
+.installs-more[hidden] { display: none !important; }

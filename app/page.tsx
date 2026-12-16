@@ -31,11 +31,28 @@ const clientLogos: { name: string; mark: ReactNode }[] = [
 // shape sets the tile size in the mosaic: wide = 2x2, tall = 1x2, base = 1x1
 const installs: { src: string; alt: string; shape: "wide" | "tall" | "base" }[] = [
   { src: "jaffa-hotel", alt: "מכשיר ריח על דלפק קבלה של מלון בוטיק ביפו", shape: "wide" },
+  { src: "hotel-wood-slats", alt: "מכשיר קיר על קיר עץ בלובי של מלון", shape: "tall" },
+  { src: "tech-office-black", alt: "מכשיר קיר ליד המטבחון במשרד הייטק", shape: "tall" },
+  { src: "building-hallway-orchids", alt: "מכשיר קיר במסדרון של בניין מגורים", shape: "base" },
   { src: "herzliya-office", alt: "מכשיר קיר במשרד הייטק בהרצליה פיתוח", shape: "base" },
   { src: "dizengoff-boutique", alt: "מכשיר ריח על מדף בחנות בגדים בדיזנגוף", shape: "base" },
+  { src: "boutique-black", alt: "מכשיר קיר בחנות בגדים ליד המראה", shape: "base" },
+  { src: "spa-reception", alt: "מכשיר קיר מאחורי דלפק הקבלה בספא", shape: "tall" },
+  { src: "bar-entrance", alt: "מכשיר קיר מעל דלת הכניסה לבר", shape: "base" },
   { src: "restaurant-host-stand", alt: "מכשיר ריח בכניסה למסעדה", shape: "wide" },
+  { src: "gym-white", alt: "מכשיר קיר בכניסה לחדר כושר", shape: "base" },
   { src: "office-reception", alt: "מכשיר ריח על דלפק קבלה במשרד", shape: "base" },
+  { src: "hotel-lobby-black", alt: "מכשיר קיר בלובי של מלון ליד פינת הישיבה", shape: "base" },
+  { src: "restaurant-black", alt: "מכשיר קיר בכניסה למסעדה ליד הקולבים", shape: "tall" },
+  { src: "clinic-white", alt: "מכשיר קיר בחדר המתנה של מרפאה", shape: "base" },
+  { src: "restaurant-restroom", alt: "מכשיר קיר במסדרון השירותים של מסעדה", shape: "base" },
   { src: "show-apartment", alt: "מכשיר ריח בדירה לדוגמה", shape: "base" },
+  { src: "building-lobby-white", alt: "מכשיר קיר בלובי בניין מגורים ליד המעליות", shape: "base" },
+  { src: "hotel-reception-floor", alt: "מכשיר רצפה ליד דלפק הקבלה של מלון", shape: "wide" },
+  { src: "office-restroom", alt: "מכשיר קיר במבואת השירותים בבניין משרדים", shape: "base" },
+  { src: "gym-corridor", alt: "מכשיר קיר במסדרון של סטודיו כושר", shape: "base" },
+  { src: "meeting-room-floor", alt: "מכשיר רצפה בפינת חדר ישיבות", shape: "base" },
+  { src: "office-entrance", alt: "מכשיר קיר בכניסה למשרד בתל אביב", shape: "base" },
 ];
 
 const clips = [
@@ -230,10 +247,13 @@ export default function Home() {
         <div className="installs-grid" data-reveal-group>
           {installs.map((shot) => (
             <figure className={`install-tile install-${shot.shape}`} key={shot.src} data-reveal>
-              <img src={`/images/web/installs/${shot.src}.webp?v=3`} alt={shot.alt} loading="lazy" />
+              <img src={`/images/web/installs/${shot.src}.webp?v=4`} alt={shot.alt} loading="lazy" />
             </figure>
           ))}
         </div>
+        <button type="button" className="installs-more" data-installs-more aria-expanded="false">
+          לכל התמונות
+        </button>
       </section>
 
       <section className="scent-collection" id="scents">
