@@ -58,6 +58,18 @@ const scents = [
     character: ["מודרני", "אנרגטי", "חד"],
     spaces: "חללי עבודה, חדרי כושר וחנויות",
   },
+  {
+    code: "77/06",
+    hebrew: "Factory 54",
+    english: "FACTORY 54",
+    image: "/images/scents/factory-54.png",
+    // Draft copy: confirm the scent's character and best-fit spaces with the business.
+    headline: "אופנתי ויוקרתי.",
+    story:
+      "ריח עם סטייל, כמו בכניסה לחנות אופנה יוקרתית.",
+    character: ["אופנתי", "נקי", "יוקרתי"],
+    spaces: "חנויות אופנה, בוטיקים ולובאים",
+  },
 ];
 
 export default function ScentExperience() {

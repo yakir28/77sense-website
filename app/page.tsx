@@ -4,6 +4,7 @@ import SolutionsExperience from "./SolutionsExperience";
 import type { CSSProperties, ReactNode } from "react";
 import SiteMotion from "./SiteMotion";
 import MobileNav from "./MobileNav";
+import InstallsGallery, { type InstallShot } from "./InstallsGallery";
 
 type ArcCard =
   | { kind: "bottle"; key: string; name: string; code: string }
@@ -15,12 +16,13 @@ const arcCards: ArcCard[] = [
   { kind: "bottle", key: "black-jasmine", name: "בלאק יסמין", code: "77/03" },
   { kind: "bottle", key: "keramim", name: "כרמים", code: "77/02" },
   { kind: "bottle", key: "bereshit", name: "בראשית", code: "77/01" },
+  { kind: "bottle", key: "factory-54", name: "Factory 54", code: "77/06" },
 ];
 
 // invented placeholder names, not real companies
 
 // shape sets the tile size in the mosaic: wide = 2x2, tall = 1x2, base = 1x1
-const installs: { src: string; alt: string; shape: "wide" | "tall" | "base" }[] = [
+const installs: InstallShot[] = [
   { src: "jaffa-hotel", alt: "מכשיר ריח על דלפק קבלה של מלון בוטיק ביפו", shape: "wide" },
   { src: "hotel-wood-slats", alt: "מכשיר קיר על קיר עץ בלובי של מלון", shape: "tall" },
   { src: "tech-office-black", alt: "מכשיר קיר ליד המטבחון במשרד הייטק", shape: "tall" },
@@ -221,13 +223,7 @@ export default function Home() {
             <h2>איפה כבר<br />מריח טוב.</h2>
           </div>
         </div>
-        <div className="installs-grid" data-reveal-group>
-          {installs.map((shot) => (
-            <figure className={`install-tile install-${shot.shape}`} key={shot.src} data-reveal>
-              <img src={`/images/web/installs/${shot.src}.webp?v=4`} alt={shot.alt} loading="lazy" />
-            </figure>
-          ))}
-        </div>
+        <InstallsGallery shots={installs} />
         <button type="button" className="installs-more" data-installs-more aria-expanded="false">
           לכל התמונות
         </button>

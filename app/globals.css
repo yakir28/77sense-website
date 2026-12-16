@@ -2944,7 +2944,7 @@ h1, h2, h3, .audience-card strong, .steps h3 { font-family: var(--font-display),
 .scent-collection .scent-gallery-intro h2 { color: var(--paper); line-height: 1.08; }
 .scent-collection .scent-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 16px;
   padding: 0;
   background: none;
@@ -3012,7 +3012,7 @@ h1, h2, h3, .audience-card strong, .steps h3 { font-family: var(--font-display),
   .scent-collection { padding: 90px 0 80px; }
   .scent-collection .scent-gallery-intro { padding: 0 24px 36px; }
   .scent-collection .scent-grid {
-    grid-template-columns: repeat(5, 62%);
+    grid-template-columns: repeat(6, 62%);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding: 0 24px;
@@ -3313,7 +3313,7 @@ h1, h2, h3, .audience-card strong, .steps h3 { font-family: var(--font-display),
 @media (min-width: 541px) and (max-width: 900px) {
   .audience-grid { grid-template-columns: repeat(3, 46%); }
   .statement-clips { grid-template-columns: repeat(3, 40%); }
-  .scent-collection .scent-grid { grid-template-columns: repeat(5, 38%); }
+  .scent-collection .scent-grid { grid-template-columns: repeat(6, 38%); }
 }
 
 /* footer: one line, copyright and the policy link */
@@ -3357,3 +3357,99 @@ footer.site-footer a:hover { text-decoration-color: var(--ink); }
 }
 
 .installs-more[hidden] { display: none !important; }
+
+/* phone and tablet: the bottle arc becomes a swipe row, the first bottle centred and the next ones peeking */
+@media (max-width: 900px) {
+  .bottle-arc {
+    --card-w: 138px;
+    display: flex;
+    gap: 14px;
+    height: auto;
+    margin-inline: -20px;
+    padding: 6px calc(50% - var(--card-w) / 2) 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    perspective: none;
+    direction: rtl;
+  }
+  .bottle-arc::-webkit-scrollbar { display: none; }
+  .arc-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    flex: 0 0 var(--card-w);
+    transform: none;
+    scroll-snap-align: center;
+    animation: none;
+  }
+  .arc-card-inner { animation: none; }
+}
+
+/* gallery: each photo opens in a popup */
+.install-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  border-radius: inherit;
+  overflow: hidden;
+}
+.install-open img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease-out); }
+.install-open:hover img { transform: scale(1.03); }
+.install-open:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.install-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 72px 88px;
+  background: rgba(28, 22, 24, .92);
+  backdrop-filter: blur(8px);
+  animation: lightbox-in .25s ease both;
+}
+.lightbox-image {
+  max-width: 100%;
+  max-height: calc(100svh - 144px);
+  border-radius: var(--r-md);
+  object-fit: contain;
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,.6);
+  animation: lightbox-in .3s ease both;
+}
+.lightbox-close, .lightbox-nav {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(243, 240, 231, .25);
+  border-radius: 50%;
+  background: rgba(243, 240, 231, .08);
+  color: var(--paper);
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.lightbox-close:hover, .lightbox-nav:hover { background: rgba(243, 240, 231, .2); }
+.lightbox-close:active, .lightbox-nav:active { transform: scale(.94); }
+.lightbox-close svg, .lightbox-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox-close { top: 18px; left: 18px; }
+.lightbox-nav { top: 50%; translate: 0 -50%; }
+.lightbox-prev { right: 20px; }
+.lightbox-next { left: 20px; }
+@keyframes lightbox-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 900px) {
+  .install-lightbox { padding: 76px 12px 96px; }
+  .lightbox-image { max-height: calc(100svh - 172px); }
+  .lightbox-nav { top: auto; bottom: 24px; translate: none; }
+  .lightbox-prev { right: calc(50% + 10px); }
+  .lightbox-next { left: calc(50% + 10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-lightbox, .lightbox-image { animation: none; }
+}
