@@ -124,10 +124,15 @@ export default function Home() {
               } as CSSProperties;
               return card.kind === "bottle" ? (
                 <figure className="arc-card arc-bottle" style={style} key={card.key}>
-                  <div className="arc-card-inner">
-                    <img src={`/images/web/bottles/${card.key}.webp`} alt={`בקבוק שמן הריח ${card.name}`} />
+                  <button
+                    type="button"
+                    className="arc-card-inner arc-open"
+                    data-open-scent={card.key}
+                    aria-label={`פרטים על הריח ${card.name}`}
+                  >
+                    <img src={`/images/web/bottles/${card.key}.webp`} alt="" />
                     <figcaption>{card.name}</figcaption>
-                  </div>
+                  </button>
                 </figure>
               ) : (
                 <div className="arc-card arc-info" style={style} key={card.key}>

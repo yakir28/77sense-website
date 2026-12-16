@@ -44,6 +44,18 @@ export default function SiteMotion() {
       cleanups.push(() => more.removeEventListener("click", onMore));
     }
 
+    // phone hero bottle row: opens on the middle bottle, not at the edge
+    const arc = document.querySelector<HTMLElement>(".bottle-arc");
+    if (arc && window.matchMedia("(max-width: 900px)").matches) {
+      const cards = arc.querySelectorAll<HTMLElement>(".arc-card");
+      const middle = cards[Math.floor(cards.length / 2)];
+      if (middle) {
+        const a = arc.getBoundingClientRect();
+        const m = middle.getBoundingClientRect();
+        arc.scrollLeft += m.left + m.width / 2 - (a.left + a.width / 2);
+      }
+    }
+
     const blocks = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     document.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
       group.querySelectorAll<HTMLElement>(":scope > [data-reveal]").forEach((child, i) => {

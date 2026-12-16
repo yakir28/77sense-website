@@ -103,13 +103,34 @@ export default function ScentExperience() {
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const previousIndexRef = useRef<number | null>(null);
 
+  const externalTriggerRef = useRef<HTMLElement | null>(null);
+
   const close = () => {
     const previousIndex = previousIndexRef.current;
+    const external = externalTriggerRef.current;
+    externalTriggerRef.current = null;
     setActiveIndex(null);
     window.setTimeout(() => {
-      if (previousIndex !== null) triggerRefs.current[previousIndex]?.focus();
+      if (external) external.focus({ preventScroll: true });
+      else if (previousIndex !== null) triggerRefs.current[previousIndex]?.focus();
     }, 0);
   };
+
+  // bottles elsewhere on the page (the hero) open the same popup: <button data-open-scent="royal-beach">
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>("[data-open-scent]");
+      if (!trigger) return;
+      const index = scents.findIndex((scent) => scent.image.endsWith(`/${trigger.dataset.openScent}.png`));
+      if (index < 0) return;
+      event.preventDefault();
+      externalTriggerRef.current = trigger;
+      previousIndexRef.current = index;
+      setActiveIndex(index);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   const show = (index: number) => {
     previousIndexRef.current = index;
