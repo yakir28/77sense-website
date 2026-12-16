@@ -8,55 +8,55 @@ const scents = [
     hebrew: "בראשית",
     english: "BERESHIT",
     image: "/images/scents/bereshit.png",
-    headline: "התחלה שקטה. נוכחות נקייה.",
+    headline: "נקי ורגוע.",
     story:
-      "חתימת ריח שנועדה לפתוח את החלל בתחושה מאוזנת, נקייה ומדויקת — מהרגע הראשון שנכנסים.",
+      "ריח נקי ונעים שמרגישים מהרגע שנכנסים. מתאים כמעט לכל מקום.",
     character: ["נקי", "רגוע", "אלגנטי"],
-    spaces: "לובי, משרדים וחללי אירוח",
+    spaces: "לובי ומשרדים",
   },
   {
     code: "77/02",
     hebrew: "כרמים",
     english: "KERAMIM",
     image: "/images/scents/keramim.png",
-    headline: "עומק טבעי. חמימות מאופקת.",
+    headline: "חם ונעים.",
     story:
-      "ניחוח עם אופי עוטף ובוגר, שמעניק לחלל תחושת עומק ואירוח בלי להפוך לכבד.",
+      "ריח חמים ועוטף שנותן הרגשה של אירוח, בלי להיות כבד.",
     character: ["חם", "עמוק", "מזמין"],
-    spaces: "חדרי ישיבות, מלונות ומשרדי הנהלה",
+    spaces: "חדרי ישיבות ומלונות",
   },
   {
     code: "77/03",
     hebrew: "בלאק יסמין",
     english: "BLACK JASMINE",
     image: "/images/scents/black-jasmine.png",
-    headline: "פרחוני כהה. ביטחון שקט.",
+    headline: "פרחוני ויוקרתי.",
     story:
-      "חתימה דרמטית ומדויקת שיוצרת נוכחות ברורה, עם אלגנטיות שנשארת בזיכרון.",
+      "ריח פרחוני עם נוכחות. אנשים שמים לב אליו וזוכרים אותו.",
     character: ["פרחוני", "חושני", "יוקרתי"],
-    spaces: "לובי יוקרתי, בוטיקים וחללי אירועים",
+    spaces: "בוטיקים ואולמות אירועים",
   },
   {
     code: "77/04",
     hebrew: "רויאל ביץ׳",
     english: "ROYAL BEACH",
     image: "/images/scents/royal-beach.png",
-    headline: "אור פתוח. רעננות יוקרתית.",
+    headline: "רענן וקליל.",
     story:
-      "תחושה אוורירית ובהירה שמכניסה לחלל רוגע, מרחב ורעננות ברמה של מלון.",
+      "ריח רענן ואוורירי, כמו בלובי של מלון טוב.",
     character: ["רענן", "אוורירי", "בהיר"],
-    spaces: "מלונות, מתחמי ספא ומשרדים פתוחים",
+    spaces: "מלונות, ספא ומשרדים פתוחים",
   },
   {
     code: "77/05",
     hebrew: "אורבן פולס",
     english: "URBAN PULSE",
     image: "/images/scents/urban-pulse.png",
-    headline: "קצב עירוני. אנרגיה מדויקת.",
+    headline: "מודרני ומלא אנרגיה.",
     story:
-      "ניחוח מודרני ובטוח שמוסיף לחלל אנרגיה נקייה, קצב ותחושת תנועה.",
+      "ריח עכשווי שנותן למקום אנרגיה טובה.",
     character: ["מודרני", "אנרגטי", "חד"],
-    spaces: "חללי עבודה, מועדוני כושר ומתחמים מסחריים",
+    spaces: "חללי עבודה, חדרי כושר וחנויות",
   },
 ];
 
@@ -123,20 +123,13 @@ export default function ScentExperience() {
             aria-label={`לגלות את הריח ${scent.hebrew}`}
           >
             <span className="scent-image">
-              <img src={scent.image} alt="" />
-              <span className="scent-discover">
-                לגלות את הריח
-                <span
-                  className="diagonal-arrow diagonal-arrow-small"
-                  aria-hidden="true"
-                />
-              </span>
-            </span>
-            <span className="scent-meta">
-              <span>{scent.code}</span>
-              <span>
+              <img src={scent.image} alt="" loading="lazy" />
+              <span className="scent-overlay">
                 <strong>{scent.hebrew}</strong>
-                <small>{scent.english}</small>
+                <small>{scent.character.join(" · ")}</small>
+              </span>
+              <span className="scent-open" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M17 7 7 17M7 8v9h9" /></svg>
               </span>
             </span>
           </button>
@@ -152,14 +145,10 @@ export default function ScentExperience() {
         >
           <div className="scent-modal-image">
             <img src={activeScent.image} alt={`שמן ריח ${activeScent.hebrew} של 77sense`} />
-            <span className="scent-modal-number" aria-hidden="true">
-              {activeScent.code}
-            </span>
           </div>
 
           <div className="scent-modal-content">
             <div className="scent-modal-topline">
-              <span>77sense · scent signature</span>
               <button
                 ref={closeButtonRef}
                 className="scent-modal-close"
@@ -172,9 +161,7 @@ export default function ScentExperience() {
             </div>
 
             <div className="scent-modal-copy">
-              <p className="scent-modal-code">{activeScent.code}</p>
               <h2 id="scent-dialog-title">{activeScent.hebrew}</h2>
-              <p className="scent-modal-english">{activeScent.english}</p>
               <h3>{activeScent.headline}</h3>
               <p className="scent-modal-story">{activeScent.story}</p>
 
@@ -184,13 +171,13 @@ export default function ScentExperience() {
                   <p>{activeScent.character.join(" · ")}</p>
                 </div>
                 <div>
-                  <span>מתאים במיוחד</span>
+                  <span>מתאים ל</span>
                   <p>{activeScent.spaces}</p>
                 </div>
               </div>
 
               <a href="#contact" className="scent-modal-cta" onClick={close}>
-                אני רוצה להריח את {activeScent.hebrew}
+                אני רוצה את {activeScent.hebrew}
                 <span aria-hidden="true">←</span>
               </a>
             </div>
@@ -200,7 +187,6 @@ export default function ScentExperience() {
                 <span aria-hidden="true">→</span>
                 הקודם
               </button>
-              <span>{String(activeIndex + 1).padStart(2, "0")} / 05</span>
               <button type="button" onClick={() => move(1)}>
                 הבא
                 <span aria-hidden="true">←</span>

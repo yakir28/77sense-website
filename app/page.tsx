@@ -1,12 +1,47 @@
 import ScentExperience from "./ScentExperience";
 import DeviceParallax from "./DeviceParallax";
 import SolutionsExperience from "./SolutionsExperience";
+import type { CSSProperties, ReactNode } from "react";
+import SiteMotion from "./SiteMotion";
+import MobileNav from "./MobileNav";
 
-const steps = [
-  ["אפיון החלל", "מבינים את גודל החלל, התנועה בו והאווירה שתרצו ליצור."],
-  ["התאמת ניחוח", "בוחרים יחד את משפחת הריח שמתאימה לזהות המקום."],
-  ["התקנה מקצועית", "מתקינים ומכוונים את המערכת לפיזור מדויק ואחיד."],
-  ["שירות חודשי", "אנחנו מגיעים, ממלאים, מתחזקים ודואגים שהכול יעבוד."],
+type ArcCard =
+  | { kind: "bottle"; key: string; name: string; code: string }
+  | { kind: "info"; key: string; label: string; value: string; note: string };
+
+const arcCards: ArcCard[] = [
+  { kind: "bottle", key: "urban-pulse", name: "אורבן פולס", code: "77/05" },
+  { kind: "bottle", key: "royal-beach", name: "רויאל ביץ׳", code: "77/04" },
+  { kind: "bottle", key: "black-jasmine", name: "בלאק יסמין", code: "77/03" },
+  { kind: "bottle", key: "keramim", name: "כרמים", code: "77/02" },
+  { kind: "bottle", key: "bereshit", name: "בראשית", code: "77/01" },
+];
+
+// invented placeholder names, not real companies
+const clientLogos: { name: string; mark: ReactNode }[] = [
+  { name: "Novaro", mark: <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="2.4" /> },
+  { name: "Halden Towers", mark: <path d="M5 20V8l7-4 7 4v12M9 20v-6h6v6" fill="none" stroke="currentColor" strokeWidth="2" /> },
+  { name: "Orlo Offices", mark: <path d="M4 12a8 8 0 0 1 16 0M8 12a4 4 0 0 1 8 0" fill="none" stroke="currentColor" strokeWidth="2.2" /> },
+  { name: "Atrium Nine", mark: <path d="M12 3 21 20H3z" fill="none" stroke="currentColor" strokeWidth="2" /> },
+  { name: "Kestra Group", mark: <path d="M4 4h7v7H4zM13 13h7v7h-7z" fill="currentColor" /> },
+  { name: "Velora Living", mark: <path d="M4 5l8 14 8-14" fill="none" stroke="currentColor" strokeWidth="2.4" /> },
+  { name: "Lumea", mark: <path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" /> },
+];
+
+// shape sets the tile size in the mosaic: wide = 2x2, tall = 1x2, base = 1x1
+const installs: { src: string; alt: string; shape: "wide" | "tall" | "base" }[] = [
+  { src: "jaffa-hotel", alt: "מכשיר ריח על דלפק קבלה של מלון בוטיק ביפו", shape: "wide" },
+  { src: "herzliya-office", alt: "מכשיר קיר במשרד הייטק בהרצליה פיתוח", shape: "base" },
+  { src: "dizengoff-boutique", alt: "מכשיר ריח על מדף בחנות בגדים בדיזנגוף", shape: "base" },
+  { src: "restaurant-host-stand", alt: "מכשיר ריח בכניסה למסעדה", shape: "wide" },
+  { src: "office-reception", alt: "מכשיר ריח על דלפק קבלה במשרד", shape: "base" },
+  { src: "show-apartment", alt: "מכשיר ריח בדירה לדוגמה", shape: "base" },
+];
+
+const clips = [
+  { src: "01-hook-hotel-lobby", label: "לובי" },
+  { src: "08-hitech-office-wall", label: "משרד הייטק" },
+  { src: "02-wall-unit-marble", label: "יחידת קיר" },
 ];
 
 export default function Home() {
@@ -24,163 +59,192 @@ export default function Home() {
           <a href="#service">השירות</a>
           <a href="#product">המכשיר</a>
           <a href="#scents">הריחות</a>
-          <a href="#solutions">פתרונות</a>
+          <a href="#solutions">למי זה מתאים</a>
         </nav>
         <a className="header-cta" href="#contact">
-          לתיאום ייעוץ
-          <span
-            className="diagonal-arrow diagonal-arrow-small"
-            aria-hidden="true"
-          />
+          הצעת מחיר
+          <span className="cta-chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 5l-7 7 7 7" /></svg>
+          </span>
         </a>
+        <MobileNav />
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-image" aria-hidden="true" />
-        <div className="hero-overlay" />
-        <div className="hero-copy">
-          <p className="eyebrow">פתרונות בישום מקצועיים לעסקים</p>
-          <h1>
-            נכנסים.
-            <br />
-            מרגישים.
-            <br />
-            <em>זוכרים.</em>
-          </h1>
-          <p className="hero-description">
-            חוויית ריח יוקרתית למשרדים, בניינים וחללים מסחריים.
-            מערכת מתקדמת ושירות חודשי מלא בכל הארץ.
-          </p>
-          <div className="hero-actions">
-            <a className="primary-button" href="#contact">
-              הזמינו התאמה לחלל
-              <span aria-hidden="true">←</span>
-            </a>
-            <a className="text-link" href="#service">
-              גלו את השירות
-            </a>
+      <section className="hero hero-center" id="top">
+        <div className="hero-frame">
+          <div className="hero-image" aria-hidden="true" />
+          <div className="hero-overlay" aria-hidden="true" />
+          <div className="hero-copy">
+            <p className="eyebrow">ריח טוב לעסק, בלי כאב ראש</p>
+            <h1>
+              נכנסים. מרגישים.
+              <br />
+              <em>זוכרים.</em>
+            </h1>
+            <p className="hero-description">
+              אנחנו מתקינים אצלכם מכשיר ריח, ממלאים אותו כל חודש
+              ודואגים שהמקום יריח טוב. למשרדים, לובאים וחנויות, בכל הארץ.
+            </p>
+            <div className="hero-actions">
+              <a className="hero-pill hero-pill-ghost" href="#service">
+                איך זה עובד
+              </a>
+              <a className="hero-pill hero-pill-gold" href="#contact">
+                קבלו הצעת מחיר
+                <span className="hero-pill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M19 12H5M11 5l-7 7 7 7" /></svg>
+                </span>
+              </a>
+            </div>
           </div>
+
+          <div className="bottle-arc" aria-label="חמשת הניחוחות של 77sense">
+            {arcCards.map((card, index) => {
+              const offset = index - (arcCards.length - 1) / 2;
+              const depth = Math.abs(offset);
+              const style = {
+                "--o": offset,
+                "--o2": depth * depth,
+                "--ry": `${offset * -16}deg`,
+                "--s": `${1 - depth * 0.09}`,
+                "--d": `${index * 90}ms`,
+                "--bob": `${(index % 3) * -1.4}s`,
+                zIndex: 10 - depth,
+              } as CSSProperties;
+              return card.kind === "bottle" ? (
+                <figure className="arc-card arc-bottle" style={style} key={card.key}>
+                  <div className="arc-card-inner">
+                    <img src={`/images/web/bottles/${card.key}.webp`} alt={`בקבוק שמן הריח ${card.name}`} />
+                    <figcaption>{card.name}</figcaption>
+                  </div>
+                </figure>
+              ) : (
+                <div className="arc-card arc-info" style={style} key={card.key}>
+                  <div className="arc-card-inner">
+                    <span className="arc-info-label">{card.label}</span>
+                    <strong>{card.value}</strong>
+                    <small>{card.note}</small>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="hero-facts">5 ריחות לבחירה · מילוי כל חודש · בכל הארץ</p>
         </div>
-        <div className="hero-index">
-          <span>SCENT AS A SERVICE</span>
-          <span>ISRAEL · 2026</span>
+      </section>
+
+      {/* Client logos: invented placeholder names, not real clients. Replace with real client logos (with their permission) before launch. */}
+      <section className="logo-strip" aria-label="עסקים שעובדים איתנו">
+        <p className="logo-strip-label">עסקים שכבר מריחים טוב</p>
+        <div className="logo-marquee">
+          <div className="logo-track">
+            {[...clientLogos, ...clientLogos].map((logo, index) => (
+              <span className="client-logo" key={`${logo.name}-${index}`} aria-hidden={index >= clientLogos.length}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">{logo.mark}</svg>
+                {logo.name}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
       <section className="statement">
-        <p className="section-label">החוויה מתחילה לפני המילים</p>
-        <h2>
-          לחלל שלכם כבר יש עיצוב.
-          <br />
-          <span>אנחנו נותנים לו תחושה.</span>
-        </h2>
-        <p className="statement-copy">
-          ריח הוא אחד הדברים הראשונים שמרגישים והאחרונים ששוכחים.
-          77sense יוצרת עבור העסק שלכם חתימת ריח מדויקת — ומנהלת אותה
-          עבורכם לאורך כל הדרך.
-        </p>
+        <div className="statement-text">
+          <h2 data-reveal>
+            המקום שלכם כבר נראה טוב.
+            <br />
+            <span>עכשיו הוא גם יריח טוב.</span>
+          </h2>
+          <p className="statement-copy" data-reveal>
+            ריח זה הדבר הראשון שאנשים מרגישים כשהם נכנסים, ומה שהם זוכרים
+            אחר כך. אנחנו בוחרים איתכם ריח שמתאים למקום, ומטפלים בו כל חודש.
+          </p>
+        </div>
+        <div className="statement-clips" data-reveal-group>
+          {clips.map((clip) => (
+            <figure className="clip" key={clip.src} data-reveal>
+              <video
+                muted
+                loop
+                playsInline
+                preload="none"
+                poster={`/video/${clip.src}.jpg`}
+                data-autoplay
+                aria-label={`77sense ב${clip.label}`}
+              >
+                <source src={`/video/${clip.src}.mp4`} type="video/mp4" />
+              </video>
+            </figure>
+          ))}
+        </div>
       </section>
 
       <section className="service" id="service">
-        <div className="service-visual">
+        <div className="service-visual" data-reveal="image">
           <img
             src="/images/product/device-operating.png"
             alt="מפיץ הריח 77sense בפעולה"
           />
-          <span className="visual-caption">77sense · מערכת בישום מקצועית</span>
-        </div>
+                  </div>
         <div className="service-content">
-          <p className="section-label">שירות מלא. אפס התעסקות.</p>
-          <h2>ריח מדויק, חודש אחרי חודש.</h2>
-          <p>
-            אנחנו מתאימים את המערכת לחלל, מתקינים אותה ומגיעים באופן קבוע
-            למילוי ולתחזוקה. אתם נהנים מחוויה עקבית; אנחנו דואגים לכל השאר.
+          <h2 data-reveal>ריח טוב, כל חודש מחדש.</h2>
+          <p data-reveal>
+            אנחנו מביאים את המכשיר, מתקינים אותו ומגיעים כל חודש למלא אותו
+            ולבדוק שהכול עובד. אתם רק נהנים מהריח.
           </p>
-          <ul>
-            <li><span>01</span> מערכת בישום מקצועית בהשכרה</li>
-            <li><span>02</span> התאמת ניחוח ועוצמת פיזור</li>
-            <li><span>03</span> מילוי ותחזוקה חודשית</li>
-            <li><span>04</span> שירות בפריסה ארצית</li>
+          <ul data-reveal-group>
+            <li data-reveal>מכשיר ריח מקצועי בהשכרה</li>
+            <li data-reveal>עוזרים לבחור ריח וכמה חזק הוא יהיה</li>
+            <li data-reveal>מילוי ובדיקה כל חודש</li>
+            <li data-reveal>מגיעים לכל הארץ</li>
           </ul>
         </div>
       </section>
 
       <section className="product-gallery" id="product">
-        <div className="section-heading gallery-heading">
+        <div className="section-heading gallery-heading" data-reveal>
           <div>
-            <p className="section-label">המערכת</p>
-            <h2>עיצוב נקי.<br />נוכחות שקטה.</h2>
+            <h2>מכשיר יפה.<br />משתלב בכל מקום.</h2>
           </div>
-          <p>
-            מערכת בישום שמתחברת לחלל בלי להתחרות בו. גוף לבן מדויק,
-            פרטים שחורים ופיזור ניחוח שנשאר באוויר — לא בעין.
-          </p>
         </div>
         <DeviceParallax />
       </section>
 
       <section className="solutions" id="solutions">
-        <div className="section-heading">
+        <div className="section-heading" data-reveal>
           <div>
-            <p className="section-label">מותאם למקום שלכם</p>
-            <h2>פתרונות לחללים<br />שחושבים בגדול.</h2>
+            <h2>לכל מקום<br />שאנשים נכנסים אליו.</h2>
           </div>
-          <p>
-            מתאימים את סוג המכשיר, מיקום ההתקנה, עוצמת הפיזור והניחוח
-            לאופי החלל ולכמות האנשים שעוברים בו.
-          </p>
         </div>
         <SolutionsExperience />
       </section>
 
-      <section className="process" id="process">
-        <div className="process-title">
-          <p className="section-label">פשוט להתחיל</p>
-          <h2>אנחנו מטפלים<br />בכל פרט.</h2>
+      {/* AI-generated stand-ins (Higgsfield). Replace with real photos from real installations before launch. */}
+      <section className="installs" id="installs">
+        <div className="section-heading" data-reveal>
+          <div>
+            <h2>איפה כבר<br />מריח טוב.</h2>
+          </div>
         </div>
-        <div className="steps">
-          {steps.map(([title, text], index) => (
-            <article key={title}>
-              <span className="step-number">0{index + 1}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </article>
+        <div className="installs-grid" data-reveal-group>
+          {installs.map((shot) => (
+            <figure className={`install-tile install-${shot.shape}`} key={shot.src} data-reveal>
+              <img src={`/images/web/installs/${shot.src}.webp?v=3`} alt={shot.alt} loading="lazy" />
+            </figure>
           ))}
         </div>
       </section>
 
       <section className="scent-collection" id="scents">
-        <div className="collection-hero">
-          <img
-            src="/images/scents/full-collection.png"
-            alt="קולקציית חמשת שמני הריח של 77sense"
-          />
-          <div className="collection-overlay">
-            <p className="section-label">THE 77 COLLECTION</p>
-            <h2>חמש חתימות ריח.<br />תחושה אחת מדויקת.</h2>
-            <p>
-              שמני ריח מקצועיים בבקבוקי 500 מ״ל, שנבחרו כדי להתאים
-              לחללים, זמנים ואופי שונים.
-            </p>
-          </div>
-        </div>
-        <div className="scent-gallery-intro">
-          <div>
-            <p className="section-label">THE SCENTS</p>
-            <h2>הכירו כל ניחוח.</h2>
-          </div>
-          <p>
-            חמש חתימות שונות, כל אחת עם אופי משלה. עברו בין הריחות
-            ובחרו את התחושה שתרצו להכניס לחלל.
-          </p>
+        <div className="scent-gallery-intro" data-reveal>
+          <h2>חמישה ריחות.<br />בוחרים אחד.</h2>
         </div>
         <ScentExperience />
-        <div className="collection-cta">
-          <p>לא בטוחים איזה ריח מתאים לחלל שלכם?</p>
+        <div className="collection-cta" data-reveal>
+          <p>לא בטוחים איזה ריח לבחור?</p>
           <a href="#contact" className="primary-button dark-button">
-            בואו נמצא את החתימה שלכם
+            נעזור לכם לבחור
             <span aria-hidden="true">←</span>
           </a>
         </div>
@@ -188,55 +252,44 @@ export default function Home() {
 
       <section className="contact" id="contact">
         <div className="contact-intro">
-          <p className="section-label">בואו נתחיל</p>
-          <h2>איזו תחושה אתם רוצים ליצור?</h2>
-          <p>
-            השאירו פרטים ונחזור אליכם להתאמה ראשונית של המערכת והניחוח לחלל.
-          </p>
+          <h2 data-reveal>רוצים שהמקום שלכם יריח טוב?</h2>
+          <p data-reveal>השאירו שם וטלפון, ונחזור אליכם עם הצעת מחיר.</p>
         </div>
-        <form>
-          <label>
-            <span>שם מלא</span>
-            <input type="text" name="name" autoComplete="name" placeholder="הקלידו שם" required />
+        {/* Form sending is not wired yet: connect it to the business inbox or CRM before launch. */}
+        <form className="lead-form lead-form-min" data-reveal>
+          <label className="line-field">
+            <span>שם</span>
+            <input type="text" name="name" autoComplete="name" required />
           </label>
-          <label>
-            <span>שם החברה</span>
-            <input type="text" name="company" autoComplete="organization" placeholder="שם החברה או הבניין" required />
-          </label>
-          <label>
+          <label className="line-field">
             <span>טלפון</span>
-            <input type="tel" name="phone" autoComplete="tel" placeholder="050-0000000" required />
+            <input type="tel" name="phone" autoComplete="tel" inputMode="tel" dir="ltr" pattern="[0-9+\-\s]{9,}" required />
           </label>
-          <label>
-            <span>סוג החלל</span>
-            <select name="space" defaultValue="">
-              <option value="" disabled>בחרו סוג חלל</option>
-              <option>משרד או חברה</option>
-              <option>בניין ולובי</option>
-              <option>מספר נכסים</option>
-              <option>חלל מסחרי</option>
+          <label className="line-field">
+            <span>סוג העסק</span>
+            <select name="space" defaultValue="" required>
+              <option value="" disabled>בחרו</option>
+              <option>משרד</option>
+              <option>בניין או לובי</option>
+              <option>חנות</option>
               <option>אחר</option>
             </select>
           </label>
           <button type="submit">
-            תיאום ייעוץ ראשוני
+            שלחו
             <span aria-hidden="true">←</span>
           </button>
-          <small>שליחת הטופס אינה פעילה עדיין — נחבר אותה לפרטי העסק לפני ההשקה.</small>
         </form>
       </section>
 
-      <footer>
-        <a className="brand footer-brand" href="#top" aria-label="77sense עמוד הבית">
-          <img
-            className="brand-logo"
-            src="/images/brand/77sense-logo-selected-transparent-trimmed.png"
-            alt=""
-          />
-        </a>
-        <p>פתרונות בישום מקצועיים לעסקים · שירות בפריסה ארצית</p>
-        <a href="#top">חזרה למעלה ↑</a>
+      <footer className="site-footer">
+        <p>© {new Date().getFullYear()} 77sense. כל הזכויות שמורות.</p>
+        <a href="/privacy">מדיניות פרטיות</a>
       </footer>
+      <a className="back-to-top" href="#top" aria-label="חזרה לראש העמוד" data-back-to-top>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+      </a>
+      <SiteMotion />
     </main>
   );
 }

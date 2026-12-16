@@ -6,48 +6,54 @@ import { useEffect, useRef, useState } from "react";
 const solutions = [
   {
     number: "01",
-    title: "בנייני משרדים ולובי",
+    title: "בניינים ולובאים",
     english: "BUILDINGS & LOBBIES",
-    text: "רושם ראשון מדויק ועקבי בכל כניסה לבניין.",
-    headline: "החוויה של הבניין מתחילה כבר בדלת.",
+    text: "ריח טוב שמקבל את כולם בכניסה לבניין.",
+    headline: "הבניין מריח טוב כבר מהכניסה.",
     description:
-      "אנחנו יוצרים ללובי חתימת ריח קבועה שמקבלת את פני העובדים, הדיירים והאורחים ומחזקת את תחושת האיכות של הנכס.",
+      "אנחנו שמים בלובי מכשיר ריח, כך שכל מי שנכנס, דיירים, עובדים ואורחים, מרגיש שהבניין מטופל ואיכותי.",
     points: [
-      "התאמת ניחוח לאופי הבניין ולקהל המבקרים",
-      "פיזור אחיד גם בחללים גדולים ובעלי תנועה",
-      "מילוי, תחזוקה ובקרה חודשית ללא התעסקות",
+      "בוחרים ריח שמתאים לבניין",
+      "מגיע לכל הלובי, גם כשהוא גדול",
+      "ממלאים ובודקים כל חודש, אתם לא עושים כלום",
     ],
     accent: "#dce8df",
+    image: "tlv-lobby",
+    alt: "לובי משרדים בתל אביב עם יחידת קיר של 77sense",
   },
   {
     number: "02",
-    title: "חברות ומשרדים",
+    title: "משרדים",
     english: "COMPANIES & OFFICES",
-    text: "סביבת עבודה נעימה שמשדרת איכות לעובדים ולאורחים.",
-    headline: "סביבת עבודה שמרגישים בה את המותג.",
+    text: "משרד נעים יותר לעובדים וללקוחות.",
+    headline: "משרד שנעים להיכנס אליו.",
     description:
-      "חתימת ריח מדויקת מוסיפה למשרד שכבה שקטה של אופי — כזו שמחברת בין העיצוב, התרבות הארגונית והחוויה היומיומית.",
+      "ריח טוב במשרד הופך את היום לנעים יותר, ונותן ללקוחות הרגשה טובה כבר מהרגע שהם נכנסים.",
     points: [
-      "ניחוח שמתאים לזהות ולסגנון של החברה",
-      "עוצמה מאוזנת לחללי עבודה וחדרי ישיבות",
-      "חוויה עקבית לעובדים, ללקוחות ולאורחים",
+      "ריח שמתאים לסגנון של החברה",
+      "לא חזק מדי, נעים גם אחרי יום שלם",
+      "אותו ריח טוב בכל יום",
     ],
     accent: "#dce6ec",
+    image: "herzliya-office",
+    alt: "משרד הייטק בהרצליה עם יחידת קיר של 77sense",
   },
   {
     number: "03",
-    title: "חברות ניהול",
+    title: "חברות ניהול נכסים",
     english: "PROPERTY MANAGEMENT",
-    text: "פתרון אחיד, מתופעל ושקט למספר נכסים בפריסה ארצית.",
-    headline: "סטנדרט אחד של חוויה, בכל הנכסים.",
+    text: "ריח טוב בכל הבניינים שלכם, בלי להתעסק.",
+    headline: "כל הבניינים שלכם מריחים טוב.",
     description:
-      "אנחנו מנהלים עבורכם את מערך הבישום מקצה לקצה — מההתאמה הראשונית ועד השירות השוטף בכל אתר.",
+      "יש לכם כמה בניינים? אנחנו מטפלים בכולם: מתקינים, ממלאים ובודקים, בכל מקום בארץ.",
     points: [
-      "פתרון מותאם למספר נכסים ומיקומים",
-      "שפה אחידה עם התאמות לכל סוג חלל",
-      "שירות מתוזמן, בקרה ותחזוקה בפריסה ארצית",
+      "מתאים לכמה בניינים בכמה ערים",
+      "אותו ריח בכולם, או ריח אחר לכל אחד",
+      "ביקור קבוע בכל בניין, כל חודש",
     ],
     accent: "#eadfce",
+    image: "ramat-gan-lobby",
+    alt: "לובי בניין מגורים ברמת גן עם יחידת קיר של 77sense",
   },
 ];
 
@@ -106,6 +112,7 @@ export default function SolutionsExperience() {
         {solutions.map((solution, index) => (
           <button
             className="audience-card"
+            data-reveal
             key={solution.number}
             type="button"
             ref={(element) => {
@@ -115,13 +122,18 @@ export default function SolutionsExperience() {
             style={{ "--card-accent": solution.accent } as CSSProperties}
             aria-label={`לפרטים על פתרון עבור ${solution.title}`}
           >
-            <span>{solution.number}</span>
+            <span className="audience-card-photo" aria-hidden="true">
+              <img
+                src={`/images/web/${solution.image}-800.webp`}
+                alt=""
+                loading="lazy"
+              />
+            </span>
             <span className="audience-card-copy">
               <strong>{solution.title}</strong>
               <small>{solution.text}</small>
             </span>
             <span className="card-arrow" aria-hidden="true" />
-            <span className="audience-card-action">לגלות את הפתרון</span>
           </button>
         ))}
       </div>
@@ -137,17 +149,15 @@ export default function SolutionsExperience() {
           }
         >
           <div className="solution-modal-art" aria-hidden="true">
-            <span className="solution-modal-index">
-              {activeSolution.number}
-            </span>
-            <span className="solution-modal-ring solution-modal-ring-one" />
-            <span className="solution-modal-ring solution-modal-ring-two" />
-            <span className="solution-modal-signature">77sense</span>
+            <img
+              className="solution-modal-photo"
+              src={`/images/web/${activeSolution.image}.webp`}
+              alt=""
+            />
           </div>
 
           <div className="solution-modal-content">
             <div className="solution-modal-topline">
-              <span>{activeSolution.english}</span>
               <button
                 ref={closeButtonRef}
                 type="button"
@@ -160,7 +170,6 @@ export default function SolutionsExperience() {
             </div>
 
             <div className="solution-modal-copy">
-              <p>{activeSolution.number} · פתרון מותאם</p>
               <h2 id="solution-dialog-title">{activeSolution.headline}</h2>
               <p className="solution-modal-description">
                 {activeSolution.description}
@@ -169,14 +178,13 @@ export default function SolutionsExperience() {
               <ol className="solution-benefits">
                 {activeSolution.points.map((point, index) => (
                   <li key={point}>
-                    <span>0{index + 1}</span>
                     {point}
                   </li>
                 ))}
               </ol>
 
               <a href="#contact" className="solution-modal-cta" onClick={close}>
-                לתיאום התאמה לחלל
+                קבלו הצעת מחיר
                 <span aria-hidden="true">←</span>
               </a>
             </div>
@@ -186,7 +194,6 @@ export default function SolutionsExperience() {
                 <span aria-hidden="true">→</span>
                 הקודם
               </button>
-              <span>{String(activeIndex + 1).padStart(2, "0")} / 03</span>
               <button type="button" onClick={() => move(1)}>
                 הבא
                 <span aria-hidden="true">←</span>

@@ -1,17 +1,6 @@
 import type { Metadata } from "next";
-import { Heebo, Manrope } from "next/font/google";
 import { headers } from "next/headers";
 import "./globals.css";
-
-const heebo = Heebo({
-  variable: "--font-heebo",
-  subsets: ["hebrew", "latin"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const requestHeaders = await headers();
@@ -60,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="he" dir="rtl">
-      <body className={`${heebo.variable} ${manrope.variable}`}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
