@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { trackMeta } from "./MetaPixel";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -23,6 +24,7 @@ export default function LeadForm() {
       const result = (await res.json().catch(() => null)) as { ok?: boolean } | null;
       if (!res.ok || !result?.ok) throw new Error("failed");
       form.reset();
+      trackMeta("Lead");
       setStatus("sent");
     } catch {
       setStatus("error");
