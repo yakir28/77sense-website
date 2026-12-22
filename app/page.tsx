@@ -7,6 +7,44 @@ import MobileNav from "./MobileNav";
 import InstallsGallery, { type InstallShot } from "./InstallsGallery";
 import LeadForm from "./LeadForm";
 import Testimonials, { type Testimonial } from "./Testimonials";
+import type { Metadata } from "next";
+import { SITE_ORIGIN } from "./site";
+
+const homeTitle = "77sense | מערכות בישום וקולקציית ריחות";
+const homeDescription =
+  "מערכות בישום יוקרתיות למשרדים, בניינים ובתים, עם מגוון חתימות ריח ושירות חודשי מלא בכל הארץ.";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    type: "website",
+    locale: "he_IL",
+    siteName: "77sense",
+    url: `${SITE_ORIGIN}/`,
+    images: [
+      {
+        url: `${SITE_ORIGIN}/og.png`,
+        width: 1704,
+        height: 908,
+        alt: "77sense — נכנסים. מרגישים. זוכרים.",
+      },
+    ],
+  },
+};
+
+// Only facts that appear on the site itself. No address, phone, ratings or reviews.
+const organizationJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "77sense",
+  url: `${SITE_ORIGIN}/`,
+  logo: `${SITE_ORIGIN}/images/brand/77sense-mark-selected.png`,
+  description:
+    "מערכות בישום לעסקים: מכשיר ריח בהשכרה, התקנה, מילוי ובדיקה כל חודש, למשרדים, לובאים, מלונות וחנויות בכל הארץ.",
+  areaServed: { "@type": "Country", name: "Israel" },
+};
 
 type ArcCard =
   | { kind: "bottle"; key: string; name: string; code: string; desktopOnly?: boolean }
@@ -62,6 +100,10 @@ const clips = [
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+      />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="77sense עמוד הבית">
           <img
@@ -269,6 +311,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} 77sense. כל הזכויות שמורות.</p>
+        <a href="/bisum-lemisradim">בישום למשרדים</a>
         <a href="/privacy">מדיניות פרטיות</a>
       </footer>
       <a className="back-to-top" href="#top" aria-label="חזרה לראש העמוד" data-back-to-top>
