@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SITE_ORIGIN } from "./site";
 import MetaPixel from "./MetaPixel";
+import SiteVisit from "./SiteVisit";
 
 const title = "77sense | מערכות בישום וקולקציית ריחות";
 const description =
@@ -48,6 +49,7 @@ export default function RootLayout({
       <body>
         {children}
         <MetaPixel />
+        <SiteVisit />
       </body>
     </html>
   );
