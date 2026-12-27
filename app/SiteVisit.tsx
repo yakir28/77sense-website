@@ -32,16 +32,37 @@ function visitorId(): string {
   }
 }
 
+const BOT = /bot|crawl|spider|facebookexternalhit|meta-external|headless|lighthouse|preview/i;
+const SIGNS = ["pointerdown", "touchstart", "wheel", "scroll", "keydown", "mousemove"] as const;
+let human = false; // stays true for the rest of the visit, so later pages count at once
+
+// Ad review and link-preview crawlers open the page with a new browser id each time and never touch it.
+// Only a real gesture (scroll, touch, mouse, key) counts the visit.
 export default function SiteVisit() {
   const path = usePathname();
   useEffect(() => {
-    if (location.hostname === "localhost" || navigator.webdriver) return;
-    fetch(URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: KEY },
-      body: JSON.stringify({ p_path: path || "/", p_src: source(), p_vid: visitorId() }),
-      keepalive: true,
-    }).catch(() => {});
+    if (location.hostname === "localhost" || navigator.webdriver || BOT.test(navigator.userAgent)) return;
+    const send = () => {
+      fetch(URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: KEY },
+        body: JSON.stringify({ p_path: path || "/", p_src: source(), p_vid: visitorId() }),
+        keepalive: true,
+      }).catch(() => {});
+    };
+    if (human) {
+      send();
+      return;
+    }
+    const stop = () => SIGNS.forEach((n) => removeEventListener(n, onSign));
+    const onSign = (e: Event) => {
+      if (!e.isTrusted) return;
+      human = true;
+      stop();
+      send();
+    };
+    SIGNS.forEach((n) => addEventListener(n, onSign, { passive: true }));
+    return stop;
   }, [path]);
   return null;
 }
