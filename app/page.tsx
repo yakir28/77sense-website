@@ -5,7 +5,8 @@ import type { CSSProperties, ReactNode } from "react";
 import SiteMotion from "./SiteMotion";
 import MobileNav from "./MobileNav";
 import InstallsGallery, { type InstallShot } from "./InstallsGallery";
-import LeadForm from "./LeadForm";
+import ContactSection from "./ContactSection";
+import OfferPopup from "./OfferPopup";
 import Testimonials, { type Testimonial } from "./Testimonials";
 import type { Metadata } from "next";
 import { SITE_ORIGIN } from "./site";
@@ -301,13 +302,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact" id="contact">
-        <div className="contact-intro">
-          <h2 data-reveal>רוצים שהמקום שלכם יריח טוב?</h2>
-          <p data-reveal>השאירו שם וטלפון, ונחזור אליכם עם הצעת מחיר.</p>
-        </div>
-        <LeadForm />
-      </section>
+      <ContactSection />
 
       <footer className="site-footer">
         <p>© {new Date().getFullYear()} 77sense. כל הזכויות שמורות.</p>
@@ -330,6 +325,7 @@ export default function Home() {
         <span>דברו איתנו</span>
       </a>
       <SiteMotion />
+      <OfferPopup />
     </main>
   );
 }

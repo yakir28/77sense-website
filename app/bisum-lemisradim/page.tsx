@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_ORIGIN } from "../site";
+import OfferPopup from "../OfferPopup";
 
 const path = "/bisum-lemisradim";
 const title = "בישום למשרדים – מכשיר ריח ושירות חודשי | 77sense";
@@ -247,6 +248,7 @@ export default function OfficeScentingPage() {
         <a href="/">עמוד הבית</a>
         <a href="/privacy">מדיניות פרטיות</a>
       </footer>
+      <OfferPopup />
     </div>
   );
 }

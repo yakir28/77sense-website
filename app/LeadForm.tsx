@@ -2,18 +2,35 @@
 
 import { useState, type FormEvent } from "react";
 import { trackMeta } from "./MetaPixel";
+import { silenceOffer } from "./offer";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "sending" | "error";
 
-// The contact form: sends to /api/lead, which saves the lead in the Google Sheet and emails the business.
-export default function LeadForm() {
+export const WHATSAPP_URL = "https://wa.link/2zedof";
+
+// "דנה כהן" → "דנה". Longer entries are usually a business name, so they get the plain greeting.
+function firstNameOf(value: unknown) {
+  const words = String(value ?? "").trim().split(/\s+/).filter(Boolean);
+  return words.length >= 1 && words.length <= 2 && words[0].length <= 14 ? words[0] : "";
+}
+
+type Props = {
+  /** Called once the lead was received, with the visitor's first name ("" when unclear). */
+  onSent: (firstName: string) => void;
+  /** Marks the lead as coming from the free-trial popup. */
+  offer?: "trial";
+  submitLabel?: string;
+};
+
+// The lead form: sends to /api/lead, which saves the lead in the CRM and the Google Sheet.
+export default function LeadForm({ onSent, offer, submitLabel = "שלחו" }: Props) {
   const [status, setStatus] = useState<Status>("idle");
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (status === "sending") return;
     const form = event.currentTarget;
-    const data = Object.fromEntries(new FormData(form));
+    const data = { ...Object.fromEntries(new FormData(form)), offer };
     setStatus("sending");
     try {
       const res = await fetch("/api/lead", {
@@ -23,25 +40,16 @@ export default function LeadForm() {
       });
       const result = (await res.json().catch(() => null)) as { ok?: boolean } | null;
       if (!res.ok || !result?.ok) throw new Error("failed");
-      form.reset();
-      trackMeta("Lead");
-      setStatus("sent");
+      trackMeta("Lead", offer ? { content_name: "free-trial-month" } : undefined);
+      silenceOffer(365);
+      onSent(firstNameOf(new FormData(form).get("name")));
     } catch {
       setStatus("error");
     }
   };
 
-  if (status === "sent") {
-    return (
-      <div className="lead-form lead-form-min lead-sent" role="status">
-        <strong>תודה! קיבלנו את הפרטים.</strong>
-        <p>נחזור אליכם בהקדם עם הצעת מחיר.</p>
-      </div>
-    );
-  }
-
   return (
-    <form className="lead-form lead-form-min" data-reveal onSubmit={onSubmit}>
+    <form className="lead-form lead-form-min" data-reveal={offer ? undefined : ""} onSubmit={onSubmit}>
       <label className="line-field">
         <span>שם</span>
         <input type="text" name="name" autoComplete="name" minLength={2} maxLength={80} required />
@@ -62,12 +70,12 @@ export default function LeadForm() {
       </label>
       <input className="lead-honeypot" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "שולחים…" : "שלחו"}
+        {status === "sending" ? "שולחים…" : submitLabel}
         <span aria-hidden="true">←</span>
       </button>
       {status === "error" && (
         <p className="lead-error" role="alert">
-          משהו לא עבד. נסו שוב, או <a href="https://wa.link/2zedof" target="_blank" rel="noopener noreferrer">כתבו לנו בוואטסאפ</a>.
+          משהו לא עבד. נסו שוב, או <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">כתבו לנו בוואטסאפ</a>.
         </p>
       )}
     </form>

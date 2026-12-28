@@ -9,11 +9,11 @@ const SHEET_WEBHOOK_URL =
 const CRM_URL = "https://zaisbuhkfzbynpofvmhe.supabase.co/rest/v1/rpc/submit_website_lead";
 const CRM_KEY = "sb_publishable_v-oLb-bhJ_vr1FFOLo6lqw_mnm2KaOj";
 
-async function sendToCrm(name: string, phone: string, space: string) {
+async function sendToCrm(name: string, phone: string, space: string, campaign: string) {
   const res = await fetch(CRM_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: CRM_KEY },
-    body: JSON.stringify({ p_name: name, p_phone: phone, p_space: space }),
+    body: JSON.stringify({ p_name: name, p_phone: phone, p_space: space, p_utm: campaign }),
   });
   if (!res.ok) throw new Error("crm refused");
 }
@@ -51,10 +51,13 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, error: "invalid" }, { status: 400 });
   }
 
+  // Leads from the free-trial popup are marked: "campaign" in the CRM; in the sheet and its email, next to the business type.
+  const trial = body.offer === "trial";
+
   // The lead counts as received when at least one of the two places has it.
   const results = await Promise.allSettled([
-    sendToCrm(name, phone, space),
-    webhook ? sendToSheet(webhook, name, phone, space) : Promise.reject(new Error("no sheet")),
+    sendToCrm(name, phone, space, trial ? "popup/free-trial-month" : ""),
+    webhook ? sendToSheet(webhook, name, phone, trial ? `${space} · חודש ניסיון חינם` : space) : Promise.reject(new Error("no sheet")),
   ]);
   if (results.some((r) => r.status === "fulfilled")) return Response.json({ ok: true });
   return Response.json({ ok: false, error: "send" }, { status: 502 });
