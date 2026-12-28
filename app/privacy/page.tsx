@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { TRIAL_BREAKDOWN, TRIAL_COMMITMENT } from "../contact";
 import { BUSINESS, ContactDetails, LegalPage } from "../legal";
 
 export const metadata: Metadata = {
@@ -36,7 +37,7 @@ export default function PrivacyPage() {
       <h2 id="trial">חודש ניסיון חינם</h2>
       <p>
         אם השארתם פרטים בהצעה הזו, נשתמש בהם כדי ליצור קשר ולתאם את הניסיון. שימו לב: חודש
-        הניסיון כרוך בהתחייבות לתקופה. השארת הפרטים עצמה לא מחייבת אתכם.{" "}
+        הניסיון כרוך בהתחייבות ל-{TRIAL_COMMITMENT}: {TRIAL_BREAKDOWN}. השארת הפרטים עצמה לא מחייבת אתכם.{" "}
         <a href="/terms#trial">לתנאי ההצעה</a>.
       </p>
 

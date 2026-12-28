@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import LeadForm from "./LeadForm";
 import { trackMeta } from "./MetaPixel";
-import { TRIAL_COMMITMENT } from "./contact";
+import { TRIAL_BREAKDOWN, TRIAL_COMMITMENT } from "./contact";
 import { offerAllowed, rememberOfferShown, silenceOffer } from "./offer";
 
 // When the popup opens (whichever comes first). Seconds count only while the page is on screen.
@@ -125,8 +125,8 @@ export default function OfferPopup() {
             <h2 id="offer-title">חודש ניסיון חינם.</h2>
             <p>השאירו פרטים, ונחזור אליכם לתאם חודש ניסיון של ריח טוב במקום שלכם.</p>
             <p className="offer-terms">
-              <strong>ההטבה כרוכה בהתחייבות{TRIAL_COMMITMENT ? ` ל-${TRIAL_COMMITMENT}` : " לתקופה"}.</strong>{" "}
-              אחרי חודש הניסיון השירות בתשלום. <a href="/terms#trial" target="_blank">לתנאים</a>
+              <strong>ההטבה כרוכה בהתחייבות ל-{TRIAL_COMMITMENT}:</strong>{" "}
+              {TRIAL_BREAKDOWN}. <a href="/terms#trial" target="_blank">לתנאים</a>
             </p>
             <LeadForm offer="trial" submitLabel="אני רוצה חודש חינם" onSent={setSentName} />
             <button type="button" className="offer-later" onClick={close}>לא עכשיו</button>
