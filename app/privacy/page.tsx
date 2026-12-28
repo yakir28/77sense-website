@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ContactDetails, LegalPage } from "../legal";
+import { BUSINESS, ContactDetails, LegalPage } from "../legal";
 
 export const metadata: Metadata = {
   title: "מדיניות פרטיות | 77sense",
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="מדיניות פרטיות">
       <h2>מי אחראי למידע</h2>
-      <p>77sense מפעילה את האתר ואחראית למידע שנאסף בו. דרכי הפנייה אלינו נמצאות בסוף העמוד.</p>
+      <p>77sense, בבעלות {BUSINESS.legalName}, מפעילה את האתר ואחראית למידע שנאסף בו. דרכי הפנייה אלינו נמצאות בסוף העמוד.</p>
 
       <h2>אילו פרטים אנחנו אוספים</h2>
       <p>

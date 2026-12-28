@@ -4,7 +4,7 @@ import { WHATSAPP_URL } from "./contact";
 
 // The business details the legal pages show. Fill in only true details; an empty one is simply not shown.
 export const BUSINESS = {
-  legalName: "", // the registered name of the company or licensed dealer
+  legalName: "ליעד סלמן", // the registered name of the licensed dealer
   registrationId: "327559035", // exempt dealer (עוסק פטור)
   address: "ארנסט הוגו 22, חולון",
   phone: "054-487-8467",
@@ -15,7 +15,7 @@ export const LEGAL_UPDATED = "דצמבר 2026";
 
 export function ContactDetails() {
   const rows: [string, ReactNode][] = [];
-  if (BUSINESS.legalName) rows.push(["שם העסק", BUSINESS.legalName]);
+  if (BUSINESS.legalName) rows.push(["שם העוסק", BUSINESS.legalName]);
   if (BUSINESS.registrationId) rows.push(["עוסק פטור", BUSINESS.registrationId]);
   if (BUSINESS.address) rows.push(["כתובת", BUSINESS.address]);
   if (BUSINESS.phone) rows.push(["טלפון", <a key="p" href={`tel:${BUSINESS.phone.replace(/[^\d+]/g, "")}`} dir="ltr">{BUSINESS.phone}</a>]);
