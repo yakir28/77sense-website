@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { getConsent } from "./consent";
 
 // Anonymous visit counter for the 77sense CRM: page path, where the visitor came from, and a random
 // browser id (no name, phone or IP). Same browser + page within 30 minutes counts once (in the database).
@@ -43,6 +44,7 @@ export default function SiteVisit() {
   useEffect(() => {
     if (location.hostname === "localhost" || navigator.webdriver || BOT.test(navigator.userAgent)) return;
     const send = () => {
+      if (getConsent() === "essential") return;
       fetch(URL, {
         method: "POST",
         headers: { "Content-Type": "application/json", apikey: KEY },

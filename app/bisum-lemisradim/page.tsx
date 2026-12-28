@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_ORIGIN } from "../site";
 import OfferPopup from "../OfferPopup";
+import SiteFooter from "../SiteFooter";
 
 const path = "/bisum-lemisradim";
 const title = "בישום למשרדים – מכשיר ריח ושירות חודשי | 77sense";
@@ -93,7 +94,7 @@ export default function OfficeScentingPage() {
         </a>
       </header>
 
-      <main className="seo-article">
+      <main className="seo-article" id="main">
         <nav className="seo-breadcrumb" aria-label="מיקום באתר">
           <a href="/">עמוד הבית</a>
           <span aria-hidden="true">/</span>
@@ -110,10 +111,11 @@ export default function OfficeScentingPage() {
         <figure className="seo-figure">
           <img
             src="/images/seo/office-herzliya.webp"
-            alt="מכשיר ריח של 77sense מותקן על קיר במשרד הייטק בהרצליה פיתוח"
+            alt="מכשיר ריח של 77sense על קיר במשרד הייטק"
             width={800}
             height={540}
           />
+          <figcaption>התמונות בעמוד להמחשה.</figcaption>
         </figure>
 
         <h2>למה לבשם משרד?</h2>
@@ -184,10 +186,6 @@ export default function OfficeScentingPage() {
           <li>
             <strong>77/04 רויאל ביץ׳</strong> – רענן, אוורירי ובהיר. מתאים לאופן ספייס.
           </li>
-          <li>
-            <strong>77/05 אורבן פולס</strong> – מודרני, אנרגטי וחד. מתאים לחללי עבודה
-            עם הרבה תנועה.
-          </li>
         </ul>
         <p>
           בדרך כלל עדיף לבחור ריח אחד שמלווה את כל המשרד, כדי שיהפוך לחתימה מוכרת.
@@ -243,11 +241,9 @@ export default function OfficeScentingPage() {
         </section>
       </main>
 
-      <footer className="site-footer">
-        <p>© {new Date().getFullYear()} 77sense. כל הזכויות שמורות.</p>
+      <SiteFooter>
         <a href="/">עמוד הבית</a>
-        <a href="/privacy">מדיניות פרטיות</a>
-      </footer>
+      </SiteFooter>
       <OfferPopup />
     </div>
   );

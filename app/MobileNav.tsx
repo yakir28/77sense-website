@@ -8,7 +8,7 @@ const links = [
   { href: "#service", label: "השירות" },
   { href: "#product", label: "המכשיר" },
   { href: "#solutions", label: "למי זה מתאים" },
-  { href: "#installs", label: "מהשטח" },
+  { href: "#installs", label: "איך זה נראה" },
   { href: "#scents", label: "הריחות" },
 ];
 

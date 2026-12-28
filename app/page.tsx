@@ -7,6 +7,7 @@ import MobileNav from "./MobileNav";
 import InstallsGallery, { type InstallShot } from "./InstallsGallery";
 import ContactSection from "./ContactSection";
 import OfferPopup from "./OfferPopup";
+import SiteFooter from "./SiteFooter";
 import Testimonials, { type Testimonial } from "./Testimonials";
 import type { Metadata } from "next";
 import { SITE_ORIGIN } from "./site";
@@ -67,12 +68,12 @@ const arcCards: ArcCard[] = [
 const testimonials: Testimonial[] = [];
 
 const installs: InstallShot[] = [
-  { src: "jaffa-hotel", alt: "מכשיר ריח על דלפק קבלה של מלון בוטיק ביפו", shape: "wide" },
+  { src: "jaffa-hotel", alt: "מכשיר ריח על דלפק קבלה של מלון בוטיק", shape: "wide" },
   { src: "hotel-wood-slats", alt: "מכשיר קיר על קיר עץ בלובי של מלון", shape: "tall" },
   { src: "tech-office-black", alt: "מכשיר קיר ליד המטבחון במשרד הייטק", shape: "tall" },
   { src: "building-hallway-orchids", alt: "מכשיר קיר במסדרון של בניין מגורים", shape: "base" },
-  { src: "herzliya-office", alt: "מכשיר קיר במשרד הייטק בהרצליה פיתוח", shape: "base" },
-  { src: "dizengoff-boutique", alt: "מכשיר ריח על מדף בחנות בגדים בדיזנגוף", shape: "base" },
+  { src: "herzliya-office", alt: "מכשיר קיר במשרד הייטק", shape: "base" },
+  { src: "dizengoff-boutique", alt: "מכשיר ריח על מדף בחנות בגדים", shape: "base" },
   { src: "boutique-black", alt: "מכשיר קיר בחנות בגדים ליד המראה", shape: "base" },
   { src: "spa-reception", alt: "מכשיר קיר מאחורי דלפק הקבלה בספא", shape: "tall" },
   { src: "bar-entrance", alt: "מכשיר קיר מעל דלת הכניסה לבר", shape: "base" },
@@ -89,7 +90,7 @@ const installs: InstallShot[] = [
   { src: "office-restroom", alt: "מכשיר קיר במבואת השירותים בבניין משרדים", shape: "base" },
   { src: "gym-corridor", alt: "מכשיר קיר במסדרון של סטודיו כושר", shape: "base" },
   { src: "meeting-room-floor", alt: "מכשיר רצפה בפינת חדר ישיבות", shape: "base" },
-  { src: "office-entrance", alt: "מכשיר קיר בכניסה למשרד בתל אביב", shape: "base" },
+  { src: "office-entrance", alt: "מכשיר קיר בכניסה למשרד", shape: "base" },
 ];
 
 const clips = [
@@ -100,7 +101,7 @@ const clips = [
 
 export default function Home() {
   return (
-    <main>
+    <main id="main">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
@@ -213,7 +214,7 @@ export default function Home() {
             אחר כך. אנחנו בוחרים איתכם ריח שמתאים למקום, ומטפלים בו כל חודש.
           </p>
         </div>
-        <div className="statement-clips" data-reveal-group>
+        <div className="statement-clips" data-reveal-group tabIndex={0} role="group" aria-label="סרטונים של המכשיר">
           {clips.map((clip) => (
             <figure className="clip" key={clip.src} data-reveal>
               <video
@@ -277,7 +278,8 @@ export default function Home() {
       <section className="installs" id="installs">
         <div className="section-heading" data-reveal>
           <div>
-            <h2>איפה כבר<br />מריח טוב.</h2>
+            <h2>ככה זה נראה<br />במקום שלכם.</h2>
+            <p className="installs-note">התמונות להמחשה.</p>
           </div>
         </div>
         <InstallsGallery shots={installs} />
@@ -293,6 +295,7 @@ export default function Home() {
           <h2>מגוון ריחות.<br />בוחרים אחד.</h2>
         </div>
         <ScentExperience />
+        <p className="scent-note">שמות של מותגים בשמות הריחות שייכים לבעליהם, ואין בהם כדי לרמוז על חסות או שיתוף פעולה.</p>
         <div className="collection-cta" data-reveal>
           <p>לא בטוחים איזה ריח לבחור?</p>
           <a href="#contact" className="primary-button dark-button">
@@ -304,11 +307,9 @@ export default function Home() {
 
       <ContactSection />
 
-      <footer className="site-footer">
-        <p>© {new Date().getFullYear()} 77sense. כל הזכויות שמורות.</p>
+      <SiteFooter>
         <a href="/bisum-lemisradim">בישום למשרדים</a>
-        <a href="/privacy">מדיניות פרטיות</a>
-      </footer>
+      </SiteFooter>
       <a className="back-to-top" href="#top" aria-label="חזרה לראש העמוד" data-back-to-top>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
       </a>

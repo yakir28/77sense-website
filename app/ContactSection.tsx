@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import LeadForm, { WHATSAPP_URL } from "./LeadForm";
+import LeadForm from "./LeadForm";
+import { WHATSAPP_URL } from "./contact";
 
 const nextSteps = [
   { title: "מתקשרים אליכם", text: "מכירים את המקום ונותנים הצעת מחיר." },

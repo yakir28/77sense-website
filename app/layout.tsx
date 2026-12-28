@@ -3,6 +3,8 @@ import "./globals.css";
 import { SITE_ORIGIN } from "./site";
 import MetaPixel from "./MetaPixel";
 import SiteVisit from "./SiteVisit";
+import AccessibilityMenu from "./AccessibilityMenu";
+import CookieBanner from "./CookieBanner";
 
 const title = "77sense | מערכות בישום וקולקציית ריחות";
 const description =
@@ -47,7 +49,10 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl">
       <body>
+        <a className="skip-link" href="#main">דילוג לתוכן</a>
         {children}
+        <AccessibilityMenu />
+        <CookieBanner />
         <MetaPixel />
         <SiteVisit />
       </body>

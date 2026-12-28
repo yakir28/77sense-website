@@ -19,7 +19,7 @@ const solutions = [
     ],
     accent: "#dce8df",
     image: "tlv-lobby",
-    alt: "לובי משרדים בתל אביב עם יחידת קיר של 77sense",
+    alt: "לובי משרדים עם יחידת קיר של 77sense",
   },
   {
     number: "02",
@@ -36,7 +36,7 @@ const solutions = [
     ],
     accent: "#dce6ec",
     image: "herzliya-office",
-    alt: "משרד הייטק בהרצליה עם יחידת קיר של 77sense",
+    alt: "משרד הייטק עם יחידת קיר של 77sense",
   },
   {
     number: "03",
@@ -53,7 +53,7 @@ const solutions = [
     ],
     accent: "#eadfce",
     image: "ramat-gan-lobby",
-    alt: "לובי בניין מגורים ברמת גן עם יחידת קיר של 77sense",
+    alt: "לובי בניין מגורים עם יחידת קיר של 77sense",
   },
 ];
 

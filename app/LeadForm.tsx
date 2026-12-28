@@ -3,10 +3,9 @@
 import { useState, type FormEvent } from "react";
 import { trackMeta } from "./MetaPixel";
 import { silenceOffer } from "./offer";
+import { WHATSAPP_URL } from "./contact";
 
 type Status = "idle" | "sending" | "error";
-
-export const WHATSAPP_URL = "https://wa.link/2zedof";
 
 // "דנה כהן" → "דנה". Longer entries are usually a business name, so they get the plain greeting.
 function firstNameOf(value: unknown) {
@@ -69,6 +68,10 @@ export default function LeadForm({ onSent, offer, submitLabel = "שלחו" }: Pr
         </select>
       </label>
       <input className="lead-honeypot" type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <p className="lead-notice">
+        מסירת הפרטים היא מרצונכם, והם ישמשו כדי לחזור אליכם. איך אנחנו שומרים עליהם ומי מקבל
+        אותם: <a href="/privacy" target="_blank">מדיניות הפרטיות</a>.
+      </p>
       <button type="submit" disabled={status === "sending"}>
         {status === "sending" ? "שולחים…" : submitLabel}
         <span aria-hidden="true">←</span>
