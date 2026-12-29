@@ -111,7 +111,7 @@ export default function Home() {
           <img
             className="brand-logo"
             src="/images/brand/77sense-logo-selected-transparent-trimmed.png"
-            alt=""
+            alt="77sense"
           />
         </a>
         <nav aria-label="ניווט ראשי">
@@ -309,6 +309,7 @@ export default function Home() {
 
       <SiteFooter>
         <a href="/bisum-lemisradim">בישום למשרדים</a>
+        <a href="/bisum-lelobi">בישום לובי ובניינים</a>
       </SiteFooter>
       <a className="back-to-top" href="#top" aria-label="חזרה לראש העמוד" data-back-to-top>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>

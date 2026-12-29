@@ -218,7 +218,8 @@ export default function OfficeScentingPage() {
         </ol>
         <p>
           אנחנו עובדים עם משרדים, לובאים, מלונות וחנויות בכל הארץ. אפשר לראות{" "}
-          <a href="/#installs">איך המכשיר נראה בחללים שונים</a> בעמוד הבית.
+          <a href="/#installs">איך המכשיר נראה בחללים שונים</a> בעמוד הבית,
+          ולקרוא על <a href="/bisum-lelobi">בישום לובי של בניין</a>.
         </p>
 
         <section className="seo-faq" aria-labelledby="faq-title">
@@ -243,6 +244,7 @@ export default function OfficeScentingPage() {
 
       <SiteFooter>
         <a href="/">עמוד הבית</a>
+        <a href="/bisum-lelobi">בישום לובי ובניינים</a>
       </SiteFooter>
       <OfferPopup />
     </div>
