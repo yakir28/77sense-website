@@ -226,7 +226,7 @@ export default function ScentExperience() {
             aria-label={`לגלות את הריח ${scent.hebrew}`}
           >
             <span className="scent-image">
-              <img src={scent.image} alt="" loading="lazy" />
+              <img src={scent.image} alt={`בקבוק שמן ריח ${scent.hebrew} של 77sense`} loading="lazy" />
               <span className="scent-overlay">
                 <strong>{scent.hebrew}</strong>
                 <small>{scent.character.join(" · ")}</small>
