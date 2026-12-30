@@ -22,7 +22,7 @@ export default function CookieBanner() {
   return (
     <section className="cookie-banner" aria-label="עוגיות באתר">
       <p>
-        באישור שלכם נפעיל את הפיקסל של Meta, שמודד אם המודעות שלנו עובדות.{" "}
+        אנחנו משתמשים בעוגיות כדי למדוד אם המודעות שלנו עובדות. מאשרים?{" "}
         <a href="/privacy#cookies">פרטים</a>
       </p>
       <div>
