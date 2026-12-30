@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title,
   description,
+  // Google Search Console ownership. Removing it drops the verification.
+  verification: { google: "T1e7vRGdH99EoUImt63Fng6cf9GJ867EI5DFF2MQ8oE" },
   icons: {
     icon: "/images/brand/77sense-mark-selected-transparent-trimmed.png",
     apple: "/images/brand/77sense-mark-selected.png",
