@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import LeadForm from "./LeadForm";
 import { trackMeta } from "./MetaPixel";
-import { TRIAL_BREAKDOWN, TRIAL_COMMITMENT } from "./contact";
 import { offerAllowed, rememberOfferShown, silenceOffer } from "./offer";
 
 // When the popup opens (whichever comes first). Seconds count only while the page is on screen.
@@ -122,11 +121,10 @@ export default function OfferPopup() {
         </div>
         {sentName === null ? (
           <div className="offer-body">
-            <h2 id="offer-title">חודש ניסיון חינם.</h2>
-            <p>השאירו פרטים, ונחזור אליכם לתאם חודש ניסיון של ריח טוב במקום שלכם.</p>
+            <h2 id="offer-title">חודש ראשון חינם.</h2>
+            <p>השאירו פרטים, ונחזור אליכם לתאם חודש ראשון של ריח טוב במקום שלכם.</p>
             <p className="offer-terms">
-              <strong>ההטבה כרוכה בהתחייבות ל-{TRIAL_COMMITMENT}:</strong>{" "}
-              {TRIAL_BREAKDOWN}. <a href="/terms#trial" target="_blank">לתנאים</a>
+              ההטבה בכפוף <a href="/terms#trial" target="_blank">לתנאים</a>.
             </p>
             <LeadForm offer="trial" submitLabel="אני רוצה חודש חינם" onSent={setSentName} />
             <button type="button" className="offer-later" onClick={close}>לא עכשיו</button>
@@ -136,7 +134,7 @@ export default function OfferPopup() {
             <h2 id="offer-title" ref={thanks} tabIndex={-1}>
               {sentName ? <>תודה, <bdi>{sentName}</bdi>.</> : "תודה רבה."}
             </h2>
-            <p>קיבלנו את הפרטים. נחזור אליכם בהקדם לתאם את חודש הניסיון.</p>
+            <p>קיבלנו את הפרטים. נחזור אליכם בהקדם לתאם את החודש הראשון.</p>
             <button type="button" className="offer-back" onClick={close}>חזרה לאתר</button>
           </div>
         )}

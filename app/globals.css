@@ -3948,7 +3948,6 @@ html.menu-open .whatsapp-float { display: none; }
 .lead-notice { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .lead-notice a, .offer-terms a, .cookie-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .offer-body > .offer-terms { margin: -14px 0 20px; font-size: 15px; line-height: 1.5; color: var(--ink); }
-.offer-terms strong { font-weight: 500; }
 .installs-note, .seo-figure figcaption { margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 .scent-note { margin: 20px 0 0; font-size: 13px; line-height: 1.5; color: rgba(243, 240, 231, .72); }
 .legal-page p + p { margin-top: 12px; }
