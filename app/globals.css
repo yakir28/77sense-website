@@ -3946,8 +3946,9 @@ html.menu-open .whatsapp-float { display: none; }
 
 /* legal: notices, pages, footer */
 .lead-notice { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
-.lead-measure { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); cursor: pointer; }
-.lead-form .lead-measure input { width: 16px; height: 16px; margin: 3px 0 0; padding: 0; flex: none; accent-color: var(--ink); box-shadow: none; }
+.lead-form .lead-measure { flex-direction: row; align-items: flex-start; gap: 10px; margin: -8px 0 0; font-size: 13px; line-height: 1.55; color: var(--muted); cursor: pointer; }
+.lead-form .lead-measure span { font-size: 13px; font-weight: 400; }
+.lead-form .lead-measure input { width: 16px; height: 16px; margin: 2px 0 0; padding: 0; flex: none; border: 0; accent-color: var(--ink); box-shadow: none; }
 .lead-notice a, .offer-terms a, .cookie-banner a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .offer-body > .offer-terms { margin: -14px 0 20px; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .offer-terms strong { font-weight: 500; }
